@@ -50,6 +50,25 @@
                 </thead>
                 <tbody>
                     <tr>
+                        <td>XHS 1.2: Hochschulabschlusszeugnis</td>
+                        <td><ul>
+                            <li>Schema-Fehler: Element 'ort' falsch geschrieben</li>
+                            <li>Schema-Fehler: Eingabefehler geburt_'datum'</li>
+                            <li>Schematron: 'note' enthält unzulässige Eingabe</li>
+                            <li>Schematron: 'benotet' hat falschen Wert, wenn leistungsbenotungsstatus angegeben ist</li>
+                        </ul></td>
+                        <td><a class="quickset" data-type="xhochschule" data-option="V1.2" href="https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_2_XHS_Hochschulabschlusszeugnis.xml">https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_2_XHS_Hochschulabschlusszeugnis.xml</a></td>
+                    </tr>
+                    <tr>
+                        <td>XHS 1.2: Immatrikulationsbescheinigung</td>
+                        <td><ul>
+                            <li>Vorname enthält unzulässige Zeichen</li>
+                            <li>Schematron: Immatrikulationsstatus "~wert_nicht_in_liste" verlangt Freitextfeld "nichtGelisteterWert"</li>
+                        </ul></td>
+                        <td><a class="quickset" data-type="xhochschule" data-option="V1.2" href="https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_2_XHS_Immatrikulationsbescheinigung.xml">https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_2_XHS_Immatrikulationsbescheinigung.xml</a></td>
+                    </tr>
+
+                    <tr>
                         <td>XSC 1.1: Schulbescheinigung</td>
                         <td><ul>
                             <li>Fehlender Nachname</li>
@@ -76,7 +95,8 @@
                     <tr>
                         <td>XHS 1.1: Immatrikulationsbescheinigung</td>
                         <td><ul>
-                            <li>Vorname enthält unzulässige Zeichen</li>
+                            <li>Schema-Fehler: Ausstellungsdatum nicht zulässig</li>
+                            <li>Schema-Fehler: Familienname enthält unzulässige Zeichen</li>
                             <li>Schematron: Immatrikulationsstatus "~wert_nicht_in_liste" verlangt Freitextfeld "nichtGelisteterWert"</li>
                         </ul></td>
                         <td><a class="quickset" data-type="xhochschule" data-option="V1.1" href="https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_1_XHS_Immatrikulationsbescheinigung.xml">https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_1_XHS_Immatrikulationsbescheinigung.xml</a></td>
