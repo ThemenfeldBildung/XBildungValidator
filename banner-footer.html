@@ -53,17 +53,18 @@
                         <td>XHS 1.2: Hochschulabschlusszeugnis</td>
                         <td><ul>
                             <li>Schema-Fehler: Element 'ort' falsch geschrieben</li>
-                            <li>Schema-Fehler: Eingabefehler geburt_'datum'</li>
+                            <li>Schema-Fehler: Eingabefehler 'geburt_datum'</li>
                             <li>Schematron: 'note' enthält unzulässige Eingabe</li>
-                            <li>Schematron: 'benotet' hat falschen Wert, wenn leistungsbenotungsstatus angegeben ist</li>
+                            <li>Schematron: 'benotet' hat falschen Wert, wenn 'leistungsbenotungsstatus' angegeben ist</li>
                         </ul></td>
                         <td><a class="quickset" data-type="xhochschule" data-option="V1.2" href="https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_2_XHS_Hochschulabschlusszeugnis.xml">https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_2_XHS_Hochschulabschlusszeugnis.xml</a></td>
                     </tr>
                     <tr>
                         <td>XHS 1.2: Immatrikulationsbescheinigung</td>
                         <td><ul>
-                            <li>Vorname enthält unzulässige Zeichen</li>
-                            <li>Schematron: Immatrikulationsstatus "~wert_nicht_in_liste" verlangt Freitextfeld "nichtGelisteterWert"</li>
+                            <li>Schema-Fehler: Element 'ausstellungsdatum' nicht zulässig</li>
+                            <li>Schema-Fehler: Element 'vorname' enthält unzulässige Zeichen</li>
+                            <li>Schematron: Immatrikulationsstatus '~wert_nicht_in_liste' verlangt Freitextfeld 'nichtGelisteterWert'</li>
                         </ul></td>
                         <td><a class="quickset" data-type="xhochschule" data-option="V1.2" href="https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_2_XHS_Immatrikulationsbescheinigung.xml">https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_2_XHS_Immatrikulationsbescheinigung.xml</a></td>
                     </tr>
@@ -71,8 +72,8 @@
                     <tr>
                         <td>XSC 1.1: Schulbescheinigung</td>
                         <td><ul>
-                            <li>Fehlender Nachname</li>
-                            <li>Falscher Codelistenwert</li>
+                            <li>Fehlendes Element 'familienname'</li>
+                            <li>Falscher Codelistenwert für 'artDerTraegerschaft'</li>
                         </ul></td>
                         <td><a class="quickset" data-type="xschule" data-option="V1.1" href="https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_1_XSchule_Schulbescheinigung_01.xml">https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_1_XSchule_Schulbescheinigung_01.xml</a></td>
                     </tr>
@@ -87,17 +88,17 @@
                     <tr>
                         <td>XHS 1.1: Hochschulabschlusszeugnis</td>
                         <td><ul>
-                            <li>Schematron: note enthält unzulässige Eingabe</li>
-                            <li>lateinischeEhrenbezeichnung auf nicht existierenden Wert "summe_cum_laude" gesetzt</li>
+                            <li>Element 'lateinischeEhrenbezeichnung' auf nicht existierenden Wert "summe_cum_laude" gesetzt</li>
+                            <li>Schematron: 'note' enthält unzulässige Eingabe</li>
                         </ul></td>
                         <td><a class="quickset" data-type="xhochschule" data-option="V1.1" href="https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_1_XHS_Hochschulabschlusszeugnis.xml">https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_1_XHS_Hochschulabschlusszeugnis.xml</a></td>
                     </tr>
                     <tr>
                         <td>XHS 1.1: Immatrikulationsbescheinigung</td>
                         <td><ul>
-                            <li>Schema-Fehler: Ausstellungsdatum nicht zulässig</li>
-                            <li>Schema-Fehler: Familienname enthält unzulässige Zeichen</li>
-                            <li>Schematron: Immatrikulationsstatus "~wert_nicht_in_liste" verlangt Freitextfeld "nichtGelisteterWert"</li>
+                            <li>Schema-Fehler: 'ausstellungsdatum' nicht zulässig</li>
+                            <li>Schema-Fehler: 'familienname' enthält unzulässige Zeichen</li>
+                            <li>Schematron: Immatrikulationsstatus '~wert_nicht_in_liste' verlangt Freitextfeld 'nichtGelisteterWert'</li>
                         </ul></td>
                         <td><a class="quickset" data-type="xhochschule" data-option="V1.1" href="https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_1_XHS_Immatrikulationsbescheinigung.xml">https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/1_1_XHS_Immatrikulationsbescheinigung.xml</a></td>
                     </tr>
@@ -105,7 +106,7 @@
                         <td>XBBD 0.4: Prüfungszeugnis</td>
                         <td><ul>
                             <li>Falsches Format der Datumsangabe</li>
-                            <li>fehlende Bezeichnung eines Prüfungsteils</li>
+                            <li>Fehlende Bezeichnung eines Prüfungsteils</li>
                         </ul></td>
                         <td><a class="quickset" data-type="xberufsbildung" data-option="V0.4" href="https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/0_4_XBBD_Pruefungszeugnis_IHK_Muenchen_Oberbayern_01.xml">https://raw.githubusercontent.com/ThemenfeldBildung/XBildungValidator/refs/heads/master/samples/0_4_XBBD_Pruefungszeugnis_IHK_Muenchen_Oberbayern_01.xml</a></td>
                     </tr>

@@ -1,0 +1,887 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:xbbd="http://xberufsbildung.de/def/xberufsbildung/1.0/xsd"
+           xmlns:bn-g2g="http://xoev.de/schemata/basisnachricht/g2g/1_1"
+           xmlns:din91379="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"
+           xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+           xmlns:xbd="http://xbildung.de/def/xbildung/1.3/xsd"
+           xmlns:xoev-code="http://xoev.de/schemata/code/1_0"
+           targetNamespace="http://xberufsbildung.de/def/xberufsbildung/1.0/xsd"
+           version="1.0"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+   <xs:annotation>
+      <xs:appinfo>
+         <standard>
+            <nameLang>XBerufsbildung</nameLang>
+            <nameKurz>XBerufsbildung</nameKurz>
+            <nameTechnisch>xberufsbildung</nameTechnisch>
+            <kennung>urn:xoev-de:kosit:standard:xberufsbildung</kennung>
+            <beschreibung>XBerufsbildung ist ein föderaler IT-Standard, der für die Erstellung von elektronischen Bildungsnachweisen sowie den Datenaustausch im Berufsbildungswesen entwickelt wird. Er ist Teil der Standard-Familie XBildung. </beschreibung>
+         </standard>
+         <versionStandard>
+            <version>1.0</version>
+            <beschreibung>Dieses Pre-Release der Version 1.0 des Standards XBerufsbildung umfasst die Aufnahme des Dokuments „erhebung.berufsausbildungsverhaeltnis“ gemäß § 88 BBiG, die Erweiterung der Prüfungsstruktur im Prüfungszeugnis, die Einführung neuer Codelisten sowie weitere Anpassungen und Verbesserungen der bestehenden Datenmodelle und Dokumentation.</beschreibung>
+            <versionXOEVProfil>3.0.3</versionXOEVProfil>
+            <versionXOEVHandbuch>4.1.0</versionXOEVHandbuch>
+            <versionXGenerator>3.2.8</versionXGenerator>
+            <versionModellierungswerkzeug>19.0 SP 4</versionModellierungswerkzeug>
+            <nameModellierungswerkzeug>MagicDraw</nameModellierungswerkzeug>
+         </versionStandard>
+      </xs:appinfo>
+   </xs:annotation>
+   <xs:include schemaLocation="xberufsbildung-baukasten.xsd"/>
+   <xs:import schemaLocation="../../xmldsig/xmldsig-core-schema.xsd"
+              namespace="http://www.w3.org/2000/09/xmldsig#"/>
+   <xs:import schemaLocation="../../xbildung/1.3/xbildung-baukasten.xsd"
+              namespace="http://xbildung.de/def/xbildung/1.3/xsd"/>
+   <xs:import schemaLocation="../../xoev/basisnachricht/xoev-basisnachricht-g2g_1.1.xsd"
+              namespace="http://xoev.de/schemata/basisnachricht/g2g/1_1"/>
+   <xs:import schemaLocation="../../xoev/code/1.0/xoev-code.xsd"
+              namespace="http://xoev.de/schemata/code/1_0"/>
+   <xs:import schemaLocation="../../xoev/din/2022-08/din-norm-91379-datatypes.xsd"
+              namespace="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"/>
+   <xs:element name="antragstellende.anerkennungsbescheid">
+      <xs:annotation>
+         <xs:appinfo>
+            <rechtsgrundlage>BBiG, HwO, Prüfungsordnungen der zuständigen Stellen</rechtsgrundlage>
+         </xs:appinfo>
+         <xs:documentation>Dieses Dokument bildet den Bescheid über die Feststellung der Gleichwertigkeit der im Ausland erworbenen Berufsqualifikationen ab, z. B. nach BQFG, HwO.</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="xbd:Dokument">
+               <xs:sequence>
+                  <xs:element name="antragsnummer" minOccurs="0" type="xs:string">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält eine spezifische Nummer zur eindeutigen Identifikation des zum Bescheid gehörenden Antrags.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="zustaendigeStelle" type="xbbd:StelleZustaendig">
+                     <xs:annotation>
+                        <xs:documentation>Das Element beschreibt die zuständige Stelle, die den Antrag bearbeitet und den Bescheid über die Feststellung der Gleichwertigkeit erstellt hat.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="antragstellendePerson" type="xbbd:AntragstellendePerson">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zur Person, die einen Antrag auf einen Bescheid über die Feststellung der Gleichwertigkeit stellt.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="referenzberuf">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zum deutschen Referenzberuf, der für die Feststellung der Gleichwertigkeit herangezogen wird.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:choice>
+                           <xs:element name="referenzausbildungsberuf">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zum Ausbildungsberuf, der als Referenz für die Feststellung der Gleichwertigkeit dient. Die Angabe erfolgt entweder über die bereitgestellte Codeliste „Ausbildungsberufe“ oder über eine manuelle Angabe des Ausbildungsberufs.</xs:documentation>
+                              </xs:annotation>
+                              <xs:complexType>
+                                 <xs:choice>
+                                    <xs:element name="ausbildungsberufCode" type="xbbd:Code.Ausbildungsberufe">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe des Ausbildungsberufs über die bereitgestellte Codeliste „Ausbildungsberufe“.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="manuelleAngabe" type="xbbd:Ausbildungsberuf">
+                                       <xs:annotation>
+                                          <xs:documentation>Manuelle Angabe des Ausbildungsberufs als Alternative zur Angabe über die Codeliste „Ausbildungsberufe“.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                 </xs:choice>
+                              </xs:complexType>
+                           </xs:element>
+                           <xs:element name="referenzfortbildungsabschluss" type="xbbd:Fortbildungsabschluss">
+                              <xs:annotation>
+                                 <xs:documentation>Fortbildungsabschluss, der als Referenz für die Feststellung der Gleichwertigkeit dient. Angegeben werden können seine Bezeichnung, die Fundstellen der maßgeblichen Fortbildungsordnung und der Schwerpunkt.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:choice>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="berufsqualifikation" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zur Berufsqualifikation.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="ausbildung"
+                                       minOccurs="0"
+                                       maxOccurs="unbounded"
+                                       type="xbbd:Ausbildung">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zur absolvierten Ausbildung.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="einschlaegigeBerufserfahrung"
+                                       minOccurs="0"
+                                       type="xbbd:EinschlaegigeBerufserfahrung">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zu einschlägiger Berufserfahrung.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="befaehigungsnachweis"
+                                       minOccurs="0"
+                                       maxOccurs="unbounded"
+                                       type="din91379:datatypeE">
+                              <xs:annotation>
+                                 <xs:documentation>Bezeichnung oder Art eines vorgelegten Befähigungsnachweises, der zur Beurteilung der fachlichen Qualifikation herangezogen wird (z. B. Weiterbildung, Arbeitsprobe, Fachgespräch oder sonstige Qualifikationsnachweise).</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="rechtlicheWuerdigung"
+                              minOccurs="0"
+                              type="xbbd:RechtlicheWuerdigung">
+                     <xs:annotation>
+                        <xs:documentation>Das Element beschreibt die rechtliche Würdigung der vorgelegten Berufsqualifikationen im Rahmen der Entscheidung über die Gleichwertigkeit.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="rechtsbehelfsbelehrung"
+                              minOccurs="0"
+                              type="xbd:String.Localized">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die Rechtsbehelfsbelehrung zur getroffenen Entscheidung, die dem Bescheid gemäß § 7 Absatz 3 BQFG beizufügen ist.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element ref="ds:Signature" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die digitale Signatur des Bescheids über die Feststellung der Gleichwertigkeit.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:element name="erhebung.berufsausbildungsverhaeltnis">
+      <xs:annotation>
+         <xs:appinfo>
+            <rechtsgrundlage>BBiG §88</rechtsgrundlage>
+         </xs:appinfo>
+         <xs:documentation>Dieses Dokument dient der strukturierten Übermittlung ausgewählter Daten zu Berufsausbildungsverhältnissen sowie zu Ausbilderinnen und Ausbildern. Die fachliche Bedeutung der Merkmale orientiert sich an § 88 Absatz 1 Satz 1 Nummern 1 und 3 BBiG. Das Dokument bildet keine vollständige Meldung zur Berufsbildungsstatistik ab. Die Bezugnahme auf § 88 BBiG beschreibt die fachliche Grundlage der Merkmale. Sie begründet keine eigenständige Berechtigung zum Abruf oder zur Übermittlung der Daten. Die Zulässigkeit der Verarbeitung richtet sich nach den für den jeweiligen Anwendungsfall einschlägigen Rechtsgrundlagen.</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="xbbd:Registerabruf">
+               <xs:sequence>
+                  <xs:element name="auszubildendePerson" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zur auszubildenden Person gemäß § 88 Absatz 1 Satz 1 Nummer 1 Buchstaben a und b BBiG.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="geburtsjahr" minOccurs="0" type="xs:gYear">
+                              <xs:annotation>
+                                 <xs:documentation>Angabe des Geburtsjahres der auszubildenden Person.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="geschlecht" minOccurs="0" type="xbd:Code.Geschlecht">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zum Geschlecht der auszubildenden Person.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="staatsangehoerigkeit"
+                                       minOccurs="0"
+                                       maxOccurs="unbounded"
+                                       type="xbd:Code.Staatsangehoerigkeit">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zur Staatsangehörigkeit der auszubildenden Person.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="amtlicherGemeindeschluessel"
+                                       minOccurs="0"
+                                       type="xbd:Code.AmtlicherGemeindeschluessel">
+                              <xs:annotation>
+                                 <xs:documentation>Amtlicher Gemeindeschlüssel des Wohnortes der auszubildenden Person bei Vertragsabschluss.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="vorbildung" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zur schulischen und beruflichen Vorbildung der auszubildenden Person gemäß § 88 Absatz 1 Satz 1 Nummer 1 Buchstabe c BBiG.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="allgemeinbildenderSchulabschluss"
+                                       minOccurs="0"
+                                       type="xbd:Code.ArtDesSchulabschlusses">
+                              <xs:annotation>
+                                 <xs:documentation>Angabe des höchsten allgemeinbildenden Schulabschlusses der auszubildenden Person. Maßgeblich ist der höchste erworbene allgemeinbildende Schulabschluss, unabhängig von der Schulart, an der dieser erworben wurde.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="berufsvorbereitendeQualifizierungOderGrundbildung" minOccurs="0">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zur vorausgegangenen Teilnahme an berufsvorbereitender Qualifizierung oder beruflicher Grundbildung.</xs:documentation>
+                              </xs:annotation>
+                              <xs:complexType>
+                                 <xs:sequence>
+                                    <xs:element name="teilnahmeVorhanden" type="xs:boolean">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe, ob die auszubildende Person zuvor eine berufsvorbereitende Qualifizierung oder berufliche Grundbildung mit einer Dauer von mindestens sechs Monaten abgeschlossen hat.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="artDerBerufsvorbereitung"
+                                                minOccurs="0"
+                                                maxOccurs="unbounded"
+                                                type="xbbd:Code.ArtDerBerufsvorbereitung">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe der Art der vorausgegangenen berufsvorbereitenden Qualifizierung oder beruflichen Grundbildung. Berücksichtigt werden abgeschlossene Qualifizierungen mit einer Dauer von mindestens sechs Monaten. Mehrfachnennungen sind möglich.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                 </xs:sequence>
+                              </xs:complexType>
+                           </xs:element>
+                           <xs:element name="beruflicheVorbildung" minOccurs="0">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zu vorherigen Berufsausbildungen und Studiengängen der auszubildenden Person einschließlich des jeweiligen Abschlussstatus.</xs:documentation>
+                              </xs:annotation>
+                              <xs:complexType>
+                                 <xs:sequence>
+                                    <xs:element name="vorhanden" type="xs:boolean">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe, ob die auszubildende Person vor Beginn des aktuellen Berufsausbildungsverhältnisses bereits eine Berufsausbildung oder ein Studium begonnen hat.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="artDerBeruflichenVorbildung"
+                                                minOccurs="0"
+                                                maxOccurs="unbounded"
+                                                type="xbbd:Code.ArtDerBeruflichenVorbildung">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe der Art und des Abschlussstatus vorheriger dualer oder schulischer Berufsausbildungen beziehungsweise eines vorherigen Studiums. Mehrfachnennungen sind möglich.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                 </xs:sequence>
+                              </xs:complexType>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="ausbildungsberuf" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zum Ausbildungsberuf einschließlich der Fachrichtung gemäß § 88 Absatz 1 Satz 1 Nummer 1 Buchstabe d BBiG. Die Angabe erfolgt entweder über die Codeliste „Ausbildungsberufe“ oder über eine manuelle Angabe des Ausbildungsberufs.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:choice>
+                           <xs:element name="ausbildungsberufCode" type="xbbd:Code.Ausbildungsberufe">
+                              <xs:annotation>
+                                 <xs:documentation>Angabe des Ausbildungsberufs über die bereitgestellte Codeliste „Ausbildungsberufe“.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="manuelleAngabe" type="xbbd:Ausbildungsberuf">
+                              <xs:annotation>
+                                 <xs:documentation>Manuelle Angabe des Ausbildungsberufs als Alternative zur Angabe über die Codeliste „Ausbildungsberufe“.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:choice>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="ausbildungsintegrierendesDualesStudium"
+                              minOccurs="0"
+                              type="xs:boolean">
+                     <xs:annotation>
+                        <xs:documentation>Angabe, ob die Berufsausbildung im Rahmen eines ausbildungsintegrierenden dualen Studiums gemäß § 88 Absatz 1 Satz 1 Nummer 1 Buchstabe l BBiG erfolgt.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="vertrag" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zum Berufsausbildungsvertrag gemäß § 88 Absatz 1 Satz 1 Nummer 1 Buchstaben f bis i BBiG.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="probezeitdauer" minOccurs="0" type="xs:nonNegativeInteger">
+                              <xs:annotation>
+                                 <xs:documentation>Dauer der vertraglich vereinbarten Probezeit in Monaten. Teilmonate sind auf volle Monate aufzurunden. Der Wert 0 bezeichnet einen Vertrag ohne erneute Probezeit nach vorheriger dualer Berufsausbildung. Ist die Dauer unbekannt, kann das Element entfallen.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="verkuerzungAusbildungsdauer"
+                                       minOccurs="0"
+                                       type="xs:nonNegativeInteger">
+                              <xs:annotation>
+                                 <xs:documentation>Umfang der Verkürzung der Gesamtausbildungsdauer nach § 8 BBiG in vollen Monaten. Teilmonate sind auf volle Monate aufzurunden. Anrechnungen beruflicher Vorbildung nach § 7 BBiG sind ab dem Berichtsjahr 2026 nicht als Verkürzung zu erfassen.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="teilzeitberufsausbildung" minOccurs="0" type="xs:boolean">
+                              <xs:annotation>
+                                 <xs:documentation>Angabe, ob eine Teilzeitberufsausbildung vereinbart wurde.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="verguetung" minOccurs="0" maxOccurs="unbounded">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zur bei Vertragsabschluss vereinbarten monatlichen Bruttoausbildungsvergütung je Ausbildungsjahr. Für jedes übermittelte Ausbildungsjahr sind das Ausbildungsjahr und der Betrag anzugeben. Bei überwiegend öffentlich geförderten Berufsausbildungsverhältnissen können Angaben zu einzelnen Ausbildungsjahren entfallen, wenn die Vergütungsinformationen unvollständig vorliegen.</xs:documentation>
+                              </xs:annotation>
+                              <xs:complexType>
+                                 <xs:sequence>
+                                    <xs:element name="ausbildungsjahr" type="xs:positiveInteger">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe des Ausbildungsjahres, für das die Vergütung vereinbart wurde.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="betrag" type="xs:nonNegativeInteger">
+                                       <xs:annotation>
+                                          <xs:documentation>Höhe der bei Vertragsabschluss vereinbarten monatlichen Bruttoausbildungsvergütung für das angegebene Ausbildungsjahr in vollen Euro, einschließlich anrechenbarer Sachbezugswerte. Centbeträge sind kaufmännisch zu runden.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                 </xs:sequence>
+                              </xs:complexType>
+                           </xs:element>
+                           <xs:element name="vereinbarterAusbildungszeitraum"
+                                       minOccurs="0"
+                                       type="xbbd:Zeitraum">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zum vertraglich vereinbarten Beginn und/oder Ende der aktuellen Berufsausbildung. Maßgeblich sind die im Ausbildungsvertrag festgelegten Daten. Das vereinbarte Enddatum wird bei einer nachträglichen Verkürzung oder Verlängerung der Ausbildungsdauer angepasst, nicht jedoch bei einer vorzeitigen Vertragsauflösung oder einem vorzeitigen Ausbildungsabschluss durch bestandene Prüfung.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="vertragsaufloesungDatum" minOccurs="0" type="xs:date">
+                              <xs:annotation>
+                                 <xs:documentation>Datum der vorzeitigen Auflösung des Berufsausbildungsverhältnisses nach Ausbildungsbeginn und vor dem vertraglich vereinbarten Ausbildungsende. Die Beendigung durch Bestehen der Abschlussprüfung sowie von Beginn an geplante Betriebswechsel gelten nicht als vorzeitige Vertragsauflösung.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="anschlussvertrag" minOccurs="0">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zu einem Anschlussvertrag, bei dem eine zuvor erfolgreich abgeschlossene duale Berufsausbildung auf eine nachfolgende Berufsausbildung angerechnet wird. Voraussetzung ist, dass die Anrechnung ausdrücklich in der jeweiligen Ausbildungsordnung vorgesehen ist.</xs:documentation>
+                              </xs:annotation>
+                              <xs:complexType>
+                                 <xs:sequence>
+                                    <xs:element name="liegtVor" type="xs:boolean">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe, ob ein Anschlussvertrag im Sinne der Berufsbildungsstatistik vorliegt, bei dem eine zuvor erfolgreich abgeschlossene duale Berufsausbildung gemäß Ausbildungsordnung angerechnet wird.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="angerechneterAusbildungsberuf" minOccurs="0">
+                                       <xs:annotation>
+                                          <xs:documentation>Angaben zum Ausbildungsberuf der zuvor erfolgreich abgeschlossenen dualen Berufsausbildung, die gemäß Ausbildungsordnung auf den Anschlussvertrag angerechnet wird.</xs:documentation>
+                                       </xs:annotation>
+                                       <xs:complexType>
+                                          <xs:choice>
+                                             <xs:element name="ausbildungsberufCode" type="xbbd:Code.Ausbildungsberufe">
+                                                <xs:annotation>
+                                                   <xs:documentation>Angabe des Ausbildungsberufs über die bereitgestellte Codeliste „Ausbildungsberufe“.</xs:documentation>
+                                                </xs:annotation>
+                                             </xs:element>
+                                             <xs:element name="manuelleAngabe" type="xbbd:Ausbildungsberuf">
+                                                <xs:annotation>
+                                                   <xs:documentation>Manuelle Angabe des Ausbildungsberufs als Alternative zur Angabe über die Codeliste „Ausbildungsberufe“.</xs:documentation>
+                                                </xs:annotation>
+                                             </xs:element>
+                                          </xs:choice>
+                                       </xs:complexType>
+                                    </xs:element>
+                                 </xs:sequence>
+                              </xs:complexType>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="ausbildungsstaette" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zur Ausbildungsstätte gemäß § 88 Absatz 1 Satz 1 Nummer 1 Buchstabe e BBiG.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="amtlicherGemeindeschluessel"
+                                       minOccurs="0"
+                                       type="xbd:Code.AmtlicherGemeindeschluessel">
+                              <xs:annotation>
+                                 <xs:documentation>Amtlicher Gemeindeschlüssel der Ausbildungsstätte.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="geografischeGitterzelle"
+                                       minOccurs="0"
+                                       type="din91379:datatypeE">
+                              <xs:annotation>
+                                 <xs:documentation>Angabe der geografischen Gitterzelle, der die Ausbildungsstätte nach dem für die amtliche Statistik verwendeten räumlichen Bezugssystem zugeordnet ist.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="wirtschaftszweig" minOccurs="0">
+                              <xs:annotation>
+                                 <xs:documentation>Angabe des Wirtschaftszweigs, dem die Ausbildungsstätte zugeordnet ist.</xs:documentation>
+                              </xs:annotation>
+                              <xs:complexType>
+                                 <xs:sequence>
+                                    <xs:element name="wirtschaftszweigschluessel" type="din91379:datatypeC">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe des Wirtschaftszweigschlüssels gemäß der verwendeten Klassifikation WZ 2008 oder WZ 2025 des Statistischen Bundesamtes. Quelle: Die Klassifikationen und ihre Gliederungen sind auf dem Klassifikationsserver der Statistischen Ämter des Bundes und der Länder abrufbar.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="versionWirtschaftszweigklassifikation"
+                                                type="xbbd:Code.VersionWirtschaftszweigklassifikation">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe der verwendeten Klassifikation der Wirtschaftszweige, beispielsweise WZ 2008 oder WZ 2025. Die Angabe legt fest, nach welcher Klassifikation der übermittelte Wirtschaftszweigschlüssel zu interpretieren ist.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                 </xs:sequence>
+                              </xs:complexType>
+                           </xs:element>
+                           <xs:element name="oeffentlicherDienst" minOccurs="0" type="xs:boolean">
+                              <xs:annotation>
+                                 <xs:documentation>Angabe, ob die Ausbildungsstätte dem öffentlichen Dienst zugeordnet ist.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="foerderungsart"
+                              minOccurs="0"
+                              type="xbbd:Code.ArtDerFoerderung">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zur Finanzierung des Berufsausbildungsverhältnisses und gegebenenfalls zur Art der öffentlichen Förderung gemäß § 34 Absatz 2 Nummer 9 BBiG. Eine überwiegende öffentliche Finanzierung liegt vor, wenn mehr als 50 Prozent der maßgeblichen Ausbildungskosten im ersten Ausbildungsjahr durch entsprechende öffentliche Fördermaßnahmen finanziert werden.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="pruefung" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zur Abschlussprüfung und zu Wiederholungsprüfungen gemäß § 88 Absatz 1 Satz 1 Nummer 1 Buchstabe k BBiG.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="abschlusspruefungDatum" minOccurs="0" type="xs:date">
+                              <xs:annotation>
+                                 <xs:documentation>Datum der ersten Abschlussprüfung. Bei gestreckten Abschlussprüfungen ist das Datum des letzten Prüfungsteils anzugeben. Bei mehrtägigen Prüfungen ist der letzte Prüfungstag maßgeblich.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="zulassungsart"
+                                       minOccurs="0"
+                                       type="xbbd:Code.ArtDerPruefungszulassung">
+                              <xs:annotation>
+                                 <xs:documentation>Art der Zulassung zur ersten Abschlussprüfung. Unterschieden wird zwischen fristgemäßer und vorzeitiger Zulassung. Die Angabe bleibt bei Wiederholungsprüfungen unverändert.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="ersteWiederholungspruefungDatum" minOccurs="0" type="xs:date">
+                              <xs:annotation>
+                                 <xs:documentation>Datum der ersten Wiederholungsprüfung nach nicht bestandener Abschlussprüfung. Bei gestreckten Wiederholungsprüfungen ist das Datum des letzten Prüfungsteils maßgeblich.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="zweiteWiederholungspruefungDatum"
+                                       minOccurs="0"
+                                       type="xs:date">
+                              <xs:annotation>
+                                 <xs:documentation>Datum der zweiten Wiederholungsprüfung nach nicht bestandener erster Wiederholungsprüfung. Bei gestreckten Wiederholungsprüfungen ist das Datum des letzten Prüfungsteils maßgeblich.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="pruefungserfolg"
+                                       minOccurs="0"
+                                       type="xbbd:Code.Pruefungserfolg">
+                              <xs:annotation>
+                                 <xs:documentation>Ergebnis der zuletzt abgelegten Abschlussprüfung unter Berücksichtigung gegebenenfalls erfolgter Wiederholungsprüfungen.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="ausbilder" minOccurs="0" maxOccurs="unbounded">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zu Ausbilderinnen und Ausbildern, die dem übermittelten Berufsausbildungsverhältnis im Herkunftssystem zugeordnet sind. Die Merkmale orientieren sich an § 88 Absatz 1 Satz 1 Nummer 3 BBiG. Eine Person kann mehreren Berufsausbildungsverhältnissen zugeordnet sein und deshalb in mehreren Dokumenten vorkommen. Die Angaben dürfen nicht ohne Prüfung auf Mehrfacherfassungen zur Ermittlung der Anzahl der Ausbilderinnen und Ausbilder verwendet werden.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="geschlecht" minOccurs="0" type="xbd:Code.Geschlecht">
+                              <xs:annotation>
+                                 <xs:documentation>Angabe des Geschlechts des Ausbilders oder der Ausbilderin.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="geburtsjahr" minOccurs="0" type="xs:gYear">
+                              <xs:annotation>
+                                 <xs:documentation>Angabe des Geburtsjahres des Ausbilders oder der Ausbilderin.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="artDerFachlichenEignung"
+                                       minOccurs="0"
+                                       type="xbbd:Code.ArtDerFachlichenEignung">
+                              <xs:annotation>
+                                 <xs:documentation>Art der fachlichen Eignung nach der Systematik der amtlichen Berufsbildungsstatistik. Kommen mehrere Ausprägungen infrage, wird die von der zuständigen Stelle als wichtigste bzw. höherwertige eingestufte Ausprägung angegeben.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+               </xs:sequence>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:element name="pruefling.berufsschulnote">
+      <xs:annotation>
+         <xs:appinfo>
+            <rechtsgrundlage>BBiG, Erlasse der Bundesländer</rechtsgrundlage>
+         </xs:appinfo>
+         <xs:documentation>Dieses Dokument dient der Übermittlung der Berufsschulnote von der Berufsschule an die für die Berufsbildung zuständige Stelle. Es enthält Angaben zum Prüfling und zur zuständigen Stelle. Angaben zur besuchten Berufsschule, zum Ausbildungsberuf und zur erreichten Gesamtnote können übermittelt werden. Für die Übermittlung gelten die jeweils einschlägigen landesrechtlichen Bestimmungen. Für den Ausweis der berufsschulischen Leistungsfeststellung auf dem Prüfungszeugnis gilt § 37 Abs. 3 BBiG bzw. § 31 Abs. 3 HwO.</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="xbd:Dokument">
+               <xs:sequence>
+                  <xs:element name="nachrichtenkopf"
+                              minOccurs="0"
+                              type="bn-g2g:Nachrichtenkopf.G2GType">
+                     <xs:annotation>
+                        <xs:documentation>Nachrichtenkopf für Nachrichten zwischen den Berufsschulen und zuständigen Stellen. Der Nachrichtenkopf umfasst Angaben zur eindeutigen Identifikation des Autors und des Lesers der Nachricht sowie der Nachricht selbst.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="berufsschule" minOccurs="0" type="xbbd:Berufsschule">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zur Berufsschule, an der der Prüfling seine schulische Berufsbildung absolviert hat.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="zustaendigeStelle" type="xbbd:StelleZustaendig">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zur für die Berufsbildung zuständigen Stelle, z. B. einer Industrie- und Handelskammer oder einer Handwerkskammer.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="pruefling" type="xbbd:Pruefling">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält identifizierende Angaben zur natürlichen Person, für die die Berufsschulnote übermittelt wird.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="ausbildungsberuf" minOccurs="0" type="din91379:datatypeE">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die Bezeichnung des erlernten Ausbildungsberufs.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="benotung" minOccurs="0" type="xbd:Benotung">
+                     <xs:annotation>
+                        <xs:documentation>Das Element gibt das Ergebnis der berufsschulischen Leistungsfeststellungen des Prüflings an. Die Berechnung der Note erfolgt gemäß den jeweiligen landesrechtlichen Vorgaben. Der Wert der Berufsschulnote wird üblicherweise als Dezimalzahl mit einer Nachkommastelle angegeben (z. B. 2,3).</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element ref="ds:Signature" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die digitale Signatur des Dokuments.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:element name="auszubildender.eintragungsbestaetigung">
+      <xs:annotation>
+         <xs:appinfo>
+            <rechtsgrundlage>BBiG, HwO</rechtsgrundlage>
+         </xs:appinfo>
+         <xs:documentation>Dieses Dokument bildet die Bestätigung über die Eintragung eines Berufsausbildungsverhältnisses in das Verzeichnis der zuständigen Stelle ab. Es enthält Angaben zur auszubildenden Person und zur Ausbildung. Ergänzend können Angaben zur gesetzlichen Vertretung, zum Ausbildungsbetrieb, zur ausstellenden Stelle und zur Eintragungsnummer übermittelt werden.</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="xbd:Dokument">
+               <xs:sequence>
+                  <xs:element name="auszubildendePerson" type="xbbd:AuszubildendePerson">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die personenbezogenen Angaben zur auszubildenden Person.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="gesetzlicheVertretung"
+                              minOccurs="0"
+                              maxOccurs="2"
+                              type="xbbd:GesetzlicheVertretung">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zur gesetzlichen Vertretung der auszubildenden Person.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="angabenAusbildung" type="xbbd:AngabenAusbildung">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zur eingetragenen Berufsausbildung.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="ausbildungsbetrieb"
+                              minOccurs="0"
+                              type="xbd:Ausbildungsbetrieb">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zum Ausbildungsbetrieb.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="aussteller" minOccurs="0" type="xbbd:StelleZustaendig">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zur zuständigen Stelle, die die Eintragungsbestätigung ausstellt.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="eintragungsnummer" minOccurs="0" type="xbbd:Identifikation">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die Eintragungsnummer des Berufsausbildungsverhältnisses bei der ausstellenden Stelle.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element ref="ds:Signature" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die digitale Signatur der Eintragungsbestätigung.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:element name="pruefling.fortbildungszeugnis">
+      <xs:annotation>
+         <xs:appinfo>
+            <rechtsgrundlage>BBiG, HwO, Prüfungsordnungen der zuständigen Stellen</rechtsgrundlage>
+         </xs:appinfo>
+         <xs:documentation>Dieses Dokument dient der strukturierten Übermittlung von Angaben zu einem Fortbildungszeugnis nach BBiG oder HwO. Übermittelt werden können insbesondere Angaben zur geprüften Person, zum Fortbildungsabschluss, zu Prüfungsteilen und Prüfungsleistungen einschließlich ihrer Bewertungen, zum Gesamtergebnis, zur zugrunde liegenden Fortbildungsordnung, zum Datum des Bestehens der Prüfung und zur ausstellenden zuständigen Stelle. Die Anforderungen an die Vollständigkeit eines ausgestellten Fortbildungszeugnisses richten sich nach den jeweils einschlägigen Rechtsvorschriften und Prüfungsordnungen.</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="xbd:Dokument">
+               <xs:sequence>
+                  <xs:element name="pruefling" type="xbbd:Pruefling">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält identifizierende Angaben zur natürlichen Person, die geprüft wurde.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="allgemeineAngaben">
+                     <xs:annotation>
+                        <xs:documentation>Das Element bündelt die allgemeinen Angaben zur abgeschlossenen Fortbildung. Angegeben werden können der Fortbildungsabschluss, die Prüfungsteile mit ihren Prüfungsleistungen, die Handlungsbereiche, eine Befreiung vom schriftlichen Teil der Ausbilder-Eignungsprüfung und das DQR-Niveau.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="fortbildungsabschluss"
+                                       minOccurs="0"
+                                       type="xbbd:Fortbildungsabschluss">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zur Bezeichnung des Fortbildungsabschlusses, zur Fundstelle der jeweiligen Fortbildungsordnung und ggf. zum Schwerpunkt der Fortbildung.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="pruefungsteil"
+                                       minOccurs="0"
+                                       maxOccurs="unbounded"
+                                       type="xbbd:PruefungsteilFortbildungszeugnis">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zu den Prüfungsteilen und Prüfungsleistungen sowie deren Bewertung.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="handlungsbereich"
+                                       minOccurs="0"
+                                       maxOccurs="unbounded"
+                                       type="din91379:datatypeE">
+                              <xs:annotation>
+                                 <xs:documentation>Bezeichnung eines spezifischen Kompetenzbereichs, in dem die zu prüfende Person Fachwissen und Fähigkeiten nachweisen muss. Ein Handlungsbereich umfasst bestimmte Aufgaben oder Themenfelder, die in der Prüfung abgedeckt werden, wie z. B. „Jahresabschlüsse aufbereiten und auswerten“ oder „Betriebliche Sachverhalte steuerlich darstellen“.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="befreiungAEVO"
+                                       minOccurs="0"
+                                       maxOccurs="unbounded"
+                                       type="din91379:datatypeC">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zur Befreiung vom schriftlichen Teil der Prüfung nach der Ausbilder-Eignungsverordnung.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="niveauDQR" minOccurs="0" type="xbd:Code.EQF">
+                              <xs:annotation>
+                                 <xs:documentation>Einordnung des erworbenen Abschlusses in den Deutschen Qualifikationsrahmen. Das Kernstück des DQR sind acht Referenzniveaus, die den acht Niveaus des Europäischen Qualifikationsrahmens (EQR) entsprechen.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="zusaetzlicheAngaben"
+                              minOccurs="0"
+                              maxOccurs="unbounded"
+                              type="xbbd:Bemerkung">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält ergänzende Angaben zu den erbrachten Leistungen, die nicht in anderen Elementen abgebildet werden, z. B. eine Befreiung von vergleichbaren Prüfungsbestandteilen. Eine Befreiung vom schriftlichen Teil der Ausbilder-Eignungsprüfung wird gesondert in der Eigenschaft befreiungAEVO angegeben.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="gesamtergebnis" minOccurs="0" type="xbd:Benotung">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die Gesamtbewertung der bestandenen Fortbildungsprüfung nach den Vorgaben der zugrunde liegenden Fortbildungsordnung, sofern eine solche Gesamtbewertung vorgesehen ist.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="pruefungsdatum" type="xs:date">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält das Datum des Bestehens der Fortbildungsprüfung.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="aussteller" minOccurs="0" type="xbbd:NameOrganisation">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die Bezeichnung der zuständigen Stelle, die das Fortbildungszeugnis ausstellt.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element ref="ds:Signature" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die digitale Signatur des Fortbildungszeugnisses.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:element name="pruefling.pruefungszeugnis">
+      <xs:annotation>
+         <xs:appinfo>
+            <rechtsgrundlage>BBiG, HwO, Prüfungsordnungen der zuständigen Stellen</rechtsgrundlage>
+         </xs:appinfo>
+         <xs:documentation>Dieses Dokument dient der strukturierten Abbildung von Prüfungszeugnissen über bestandene Abschluss-, Gesellen- und Umschulungsprüfungen nach BBiG oder HwO, einschließlich Prüfungen auf Grundlage von Ausbildungsregelungen der zuständigen Stellen. Es enthält Angaben zur geprüften Person, zum Ausbildungsberuf, zu den Prüfungsergebnissen und zum Datum des Bestehens sowie gegebenenfalls weitere Angaben zum Zeugnis.</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="xbd:Dokument">
+               <xs:sequence>
+                  <xs:element name="rechtsgrundlage" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die Rechtsgrundlage, auf deren Basis das Prüfungszeugnis ausgestellt wird.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="code" type="xbbd:Code.RechtsgrundlageAbschlusszeugnis">
+                              <xs:annotation>
+                                 <xs:documentation>Diese Codeliste bildet häufig verwendete Rechtsgrundlagen im Rahmen der Ausstellung eines Abschlusszeugnisses ab.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="nichtGelisteterWert" minOccurs="0" type="xs:string">
+                              <xs:annotation>
+                                 <xs:documentation>In diesem Feld ist die Rechtsgrundlage als Freitext anzugeben. Es steht nur für den Fall zur Verfügung, wenn kein zutreffender Wert in der Codeliste enthalten ist, d. h., wenn dort der Codelisteneintrag "Wert nicht in Liste" ausgewählt wird.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="pruefling" type="xbbd:Pruefling">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält identifizierende Angaben zur natürlichen Person, die geprüft wurde.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="gesamtergebnis" type="xbd:Benotung">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält das Gesamtergebnis der Prüfung als Bewertung nach dem zugrunde liegenden Noten- oder Punktesystem.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="allgemeineAngaben">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zum Ausbildungsberuf, zu den Prüfungsteilen und Prüfungsbereichen einschließlich deren Bewertungen, zum DQR-Niveau sowie gegebenenfalls zur Berufsschulnote.</xs:documentation>
+                     </xs:annotation>
+                     <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="ausbildungsberuf">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zum Ausbildungsberuf, auf den sich das Prüfungszeugnis bezieht. Die Angabe erfolgt entweder über die bereitgestellte Codeliste „Ausbildungsberufe“ oder über eine manuelle Angabe des Ausbildungsberufs.</xs:documentation>
+                              </xs:annotation>
+                              <xs:complexType>
+                                 <xs:choice>
+                                    <xs:element name="ausbildungsberufCode" type="xbbd:Code.Ausbildungsberufe">
+                                       <xs:annotation>
+                                          <xs:documentation>Angabe des Ausbildungsberufs über die bereitgestellte Codeliste „Ausbildungsberufe“.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="manuelleAngabe" type="xbbd:Ausbildungsberuf">
+                                       <xs:annotation>
+                                          <xs:documentation>Manuelle Angabe des Ausbildungsberufs als Alternative zur Angabe über die Codeliste „Ausbildungsberufe“.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                 </xs:choice>
+                              </xs:complexType>
+                           </xs:element>
+                           <xs:element name="pruefungsstruktur" minOccurs="0">
+                              <xs:annotation>
+                                 <xs:documentation>Angaben zur Gliederung der Abschluss- bzw. Gesellenprüfung. Bei gestreckten Prüfungen werden Prüfungsteile, bei nicht gestreckten Prüfungen unmittelbar zugeordnete Prüfungsbereiche übermittelt. Das Element kann entfallen, wenn keine Angaben zur Prüfungsstruktur übermittelt werden.</xs:documentation>
+                              </xs:annotation>
+                              <xs:complexType>
+                                 <xs:choice>
+                                    <xs:element name="pruefungsteil"
+                                                maxOccurs="unbounded"
+                                                type="xbbd:PruefungsteilPruefungszeugnis">
+                                       <xs:annotation>
+                                          <xs:documentation>Angaben zu einem Teil einer gestreckten Abschluss- bzw. Gesellenprüfung gemäß § 5 Abs. 2 Satz 1 Nr. 1 BBiG bzw. § 26 Abs. 2 Satz 1 Nr. 1 HwO. Die Bezeichnung und die Bewertung des Prüfungsteils sowie die zugehörigen Prüfungsbereiche können angegeben werden.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="pruefungsbereich"
+                                                maxOccurs="unbounded"
+                                                type="xbbd:Pruefungsbereich">
+                                       <xs:annotation>
+                                          <xs:documentation>Angaben zu einem Prüfungsbereich einer Abschluss- bzw. Gesellenprüfung gemäß § 37 BBiG bzw. § 31 Abs. 1 HwO, die nicht in zwei zeitlich auseinanderfallenden Teilen durchgeführt wird; die Prüfungsbereiche sind der Prüfung unmittelbar zugeordnet.</xs:documentation>
+                                       </xs:annotation>
+                                    </xs:element>
+                                 </xs:choice>
+                              </xs:complexType>
+                           </xs:element>
+                           <xs:element name="niveauDQR" minOccurs="0" type="xbd:Code.EQF">
+                              <xs:annotation>
+                                 <xs:documentation>Einordnung des erworbenen Abschlusses in den Deutschen Qualifikationsrahmen. Das Kernstück des DQR sind acht Referenzniveaus, die den acht Niveaus des Europäischen Qualifikationsrahmens (EQR) entsprechen.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                           <xs:element name="berufsschulnote" minOccurs="0" type="xbd:Benotung">
+                              <xs:annotation>
+                                 <xs:documentation>Ergebnis der berufsschulischen Leistungsfeststellungen, sofern dieses auf dem Prüfungszeugnis auszuweisen ist. Die Berufsschulnote wird üblicherweise als Dezimalzahl mit einer Nachkommastelle angegeben, z. B. 2,3.</xs:documentation>
+                              </xs:annotation>
+                           </xs:element>
+                        </xs:sequence>
+                     </xs:complexType>
+                  </xs:element>
+                  <xs:element name="zusaetzlicheAngaben"
+                              minOccurs="0"
+                              maxOccurs="unbounded"
+                              type="xbbd:Bemerkung">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält ergänzende Angaben zu den erbrachten Leistungen oder zum Prüfungszeugnis, die nicht in anderen Elementen abgebildet werden.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="pruefungsdatum" type="xs:date">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält das Datum des Bestehens der Abschlussprüfung.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="aussteller" minOccurs="0" type="xbbd:NameOrganisation">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die Bezeichnung der zuständigen Stelle, die das Prüfungszeugnis ausstellt.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element ref="ds:Signature" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die digitale Signatur des Prüfungszeugnisses.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+   <xs:element name="pruefling.zeugnisAEVO">
+      <xs:annotation>
+         <xs:appinfo>
+            <rechtsgrundlage>BBiG, AEVO, Prüfungsordnungen der zuständigen Stellen</rechtsgrundlage>
+         </xs:appinfo>
+         <xs:documentation>Dieses Dokument bildet das Zeugnis nach der Ausbilder-Eignungsverordnung (AEVO) vom 21.01.2009 (BGBl. I 2009 S. 88), aus dem hervorgeht, dass der Ausbilder oder die Ausbilderin die berufs- und arbeitspädagogische Qualifikation für die Ausbildung in anerkannten Ausbildungsberufen nach dem Berufsbildungsgesetz nachgewiesen hat.</xs:documentation>
+      </xs:annotation>
+      <xs:complexType>
+         <xs:complexContent>
+            <xs:extension base="xbd:Dokument">
+               <xs:sequence>
+                  <xs:element name="pruefling" type="xbbd:Pruefling">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält identifizierende Angaben zur natürlichen Person, die geprüft wurde.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="pruefungsteil"
+                              minOccurs="0"
+                              maxOccurs="2"
+                              type="xbbd:PruefungsteilAEVO">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält Angaben zu den Prüfungsteilen der Ausbildereignungsprüfung einschließlich ihrer Bewertungen. Bei einem Zeugnis gemäß Anlage 1 der AEVO entfallen diese Angaben. Bei einem Zeugnis gemäß Anlage 2 sind sowohl der schriftliche als auch der praktische Prüfungsteil mit ihrer jeweiligen Bewertung anzugeben.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="zusaetzlicheAngaben" minOccurs="0" type="xbbd:Bemerkung">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält ergänzende Angaben zu den erbrachten Leistungen oder zum Prüfungszeugnis, die nicht in anderen Elementen abgebildet werden.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="pruefungsdatum" type="xs:date">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält das Datum der Feststellung des Gesamtergebnisses der Prüfung.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="aussteller" minOccurs="0" type="xbbd:NameOrganisation">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die Bezeichnung der zuständigen Stelle, die den Nachweis ausstellt.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element ref="ds:Signature" minOccurs="0">
+                     <xs:annotation>
+                        <xs:documentation>Das Element enthält die digitale Signatur des Prüfungszeugnisses nach AEVO.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:extension>
+         </xs:complexContent>
+      </xs:complexType>
+   </xs:element>
+</xs:schema>

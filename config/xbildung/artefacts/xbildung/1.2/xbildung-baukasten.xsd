@@ -28,9 +28,9 @@
       </xs:appinfo>
    </xs:annotation>
    <xs:include schemaLocation="xbildung-basisdatentypen.xsd"/>
-   <xs:import schemaLocation="http://xoev.de/schemata/code/1_0/xoev-code.xsd"
+   <xs:import schemaLocation="../../xoev/code/1.0/xoev-code.xsd"
               namespace="http://xoev.de/schemata/code/1_0"/>
-   <xs:import schemaLocation="https://xoev.de/schemata/din/91379/2022-08/din-norm-91379-datatypes.xsd"
+   <xs:import schemaLocation="../../xoev/din/2022-08/din-norm-91379-datatypes.xsd"
               namespace="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"/>
    <xs:complexType name="Benotung">
       <xs:annotation>

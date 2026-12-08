@@ -1,0 +1,1103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:xbd="http://xbildung.de/def/xbildung/1.3/xsd"
+           xmlns:din91379="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"
+           xmlns:xoev-code="http://xoev.de/schemata/code/1_0"
+           targetNamespace="http://xbildung.de/def/xbildung/1.3/xsd"
+           version="1.3"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+   <xs:annotation>
+      <xs:appinfo>
+         <standard>
+            <nameLang>XBildung</nameLang>
+            <nameKurz>XBildung</nameKurz>
+            <nameTechnisch>xbildung</nameTechnisch>
+            <kennung>urn:xoev-de:xbildung-de:def:standard:xbildung</kennung>
+            <beschreibung>XBildung ist ein föderaler IT-Standard, der für die Erstellung von elektronischen Bildungsnachweisen sowie den Datenaustausch im Bildungswesen entwickelt wird. XBildung bildet eine inhaltliche Klammer um die Teilmodule XSchule, XHochschule und XBerufsbildung und regelt diejenigen Aspekte, die für die Teilmodule übergreifend relevant sind. Konkret definiert er semantische und fachlich übergreifende Bausteine zur Wiederverwendung.</beschreibung>
+         </standard>
+         <versionStandard>
+            <version>1.3</version>
+            <beschreibung>Dieses Pre-Release der Version 1.3 des Standards XBildung bereitet die verbindliche Nutzung ab 2029 vor.</beschreibung>
+            <versionXOEVProfil>3.0.3</versionXOEVProfil>
+            <versionXOEVHandbuch>3.0.2</versionXOEVHandbuch>
+            <versionXGenerator>3.2.8</versionXGenerator>
+            <versionModellierungswerkzeug>19.0 SP 4</versionModellierungswerkzeug>
+            <nameModellierungswerkzeug>MagicDraw</nameModellierungswerkzeug>
+         </versionStandard>
+      </xs:appinfo>
+   </xs:annotation>
+   <xs:include schemaLocation="xbildung-basisdatentypen.xsd"/>
+   <xs:import schemaLocation="../../xoev/code/1.0/xoev-code.xsd"
+              namespace="http://xoev.de/schemata/code/1_0"/>
+   <xs:import schemaLocation="../../xoev/din/2022-08/din-norm-91379-datatypes.xsd"
+              namespace="urn:xoev-de:kosit:xoev:datentyp:din-91379_2022-08"/>
+   <xs:complexType name="Anschrift">
+      <xs:annotation>
+         <xs:documentation>Die Klasse beschreibt einen Ort mit den klassischen Ordnungsbegriffen wie Orts- und Straßennamen sowie ergänzenden Präzisierungen zur Anschrift.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="strasse" minOccurs="0" type="din91379:datatypeC">
+            <xs:annotation>
+               <xs:documentation>Eine Straße ist ein planmäßig angelegter, im allgemeinen befestigter Verkehrsweg innerhalb eines Ortes. Die "strasse" enthält den Namen/die Bezeichnung einer Straße. Anmerkung: Es soll möglichst der amtliche Straßenname aus einem offiziellen Straßenverzeichnis genutzt werden.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="hausnummer" minOccurs="0" type="din91379:datatypeC">
+            <xs:annotation>
+               <xs:documentation>Eine Hausnummer dient der genauen Lokalisierung eines Grundstücks, Gebäudes oder Gebäudeteils (Eingang) in einer Straße. Anmerkung: Hausnummern können entsprechend der üblichen Praxis in vielen Gemeinden mit ergänzenden Angaben zur weiteren Unterteilung versehen werden, etwa "12a" oder "17 1/3". Da manche Gebäude oder Organisationen sich als Einheit über mehrere Hausnummern erstrecken, können auch Hausnummernbereiche angegeben werden, etwa "12a - 12e" oder "1 - 3".</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="postfach" minOccurs="0" type="din91379:datatypeC">
+            <xs:annotation>
+               <xs:documentation>Ein Postfach (oft Postfachnummer) ist ein Schlüssel zur Identifikation eines Postfaches in einer Postfiliale. Anmerkung: Eine Beschränkung auf numerische Postfachbezeichnungen wurde bewusst nicht vorgenommen.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="postleitzahl" minOccurs="0" type="din91379:datatypeC">
+            <xs:annotation>
+               <xs:documentation>Eine Postleitzahl ist eine Angabe, um postalische Zustellgebiete unabhängig von Gebietskörperschaften (Gemeinde, Kreis, ...) zu bezeichnen. Anmerkung: In Deutschland sind durch Postleitzahlen bezeichnete Bereiche und verwaltungspolitische Grenzen in der Regel aufeinander abgestimmt. Größere Gemeinden und Städte sind häufig in mehrere Postleitzahlengebiete aufgeteilt. Postleitzahlen werden durch die Deutsche Post AG verwaltet. Eine Beschränkung auf deutsche Postleitzahlen (5-stellig) wurde bewusst nicht vorgenommen.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="ort" minOccurs="0" type="din91379:datatypeC">
+            <xs:annotation>
+               <xs:documentation>Der "ort" enthält den Namen eines Ortes (Gemeinde, Ortschaft oder Stadt). Anmerkung: Als Ortsname sollte der amtliche Gemeindename genutzt werden.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="zusatz" minOccurs="0" type="din91379:datatypeC">
+            <xs:annotation>
+               <xs:documentation>Ein Anschriftenzusatz beinhaltet ggf. erforderliche weitere Präzisierungen zu einer Anschrift. Anmerkung: Anschriftenzusätze können der Anschrift hinzugefügt werden, um eine Adressierung zu erleichtern oder ein Objekt genauer zu beschreiben, als es mit den klassischen Attributen einer Anschrift allein möglich ist. Auf eine Festlegung des Formats von Anschriftenzusätzen wurde wegen der uneinheitlichen Verwendung verzichtet. Beispiele: Hinterhof, 3. Aufgang, Haus A, 3. Stock, Appartement 25a, 3. Stock - Appartement 25 a, #325a, Raum 77</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="staat" minOccurs="0" type="xbd:Code.Staat">
+            <xs:annotation>
+               <xs:documentation>Der Staat, dem die Anschrift postalisch zugeordnet wird.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="Ausbildungsbetrieb">
+      <xs:annotation>
+         <xs:documentation>Die Klasse enthält Angaben zu einer Organisation, in der praktische Ausbildungs-, Lern- oder Praktikumsphasen stattfinden. Neben Name und Anschrift können eine abweichende Ausbildungsstätte sowie Identifikationsmerkmale der Organisation angegeben werden.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="name" type="xbd:NameOrganisation">
+            <xs:annotation>
+               <xs:documentation>Angaben zum Namen des Ausbildungsbetriebs bzw. der Organisation, bei der die praktische Ausbildungs- oder Praktikumsphase absolviert wird.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="ausbildungsstaette" minOccurs="0">
+            <xs:annotation>
+               <xs:documentation>Angaben zur Ausbildungs- oder Praktikumsstätte, sofern diese von der Anschrift des Ausbildungsbetriebs bzw. der Organisation abweicht.</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+               <xs:sequence>
+                  <xs:element name="name" type="xbd:NameOrganisation">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zum Namen der Ausbildungs- oder Praktikumsstätte.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="anschrift" minOccurs="0" type="xbd:Anschrift">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zur Anschrift der Ausbildungs- oder Praktikumsstätte.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="identifikation"
+                     minOccurs="0"
+                     maxOccurs="unbounded"
+                     type="xbd:Identifikation">
+            <xs:annotation>
+               <xs:documentation>Angaben zur Identifikation des Ausbildungsbetriebs bzw. der Organisation.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="anschrift" minOccurs="0" type="xbd:Anschrift">
+            <xs:annotation>
+               <xs:documentation>Angaben zur Anschrift des Ausbildungsbetriebs bzw. der Organisation.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="Benotung">
+      <xs:annotation>
+         <xs:documentation>Die Klasse Benotung dient zur Angabe von Bewertungen aller Art, z.B. Schulnoten auf dem Schulzeugnis, Punktzahlen für ein Modul an der Hochschule, Durchschnittsnoten, Abschlussnoten, Zensuren für Abschlussarbeiten, Prüfungsleistungen und Prüfungsteile in der beruflichen Bildung, etc.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="note" minOccurs="0" type="xs:string" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld enthält die Bewertung für eine bestimmte Leistung.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="wortbezeichnung"
+                     minOccurs="0"
+                     type="xbd:String.Localized"
+                     form="qualified">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld enthält die textuelle Bezeichnung für eine bestimmte Note, z.B. "sehr gut" für den Wert 1</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="punkte" minOccurs="0" type="xs:decimal" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld enthält die Punkte für eine bestimmte Leistung.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="bewertungsschemaNote" minOccurs="0" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld enthält Angaben zum Schema, nach dem eine Note gegeben wird oder wurde.</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+               <xs:sequence>
+                  <xs:element name="schemaURI" minOccurs="0" type="xs:anyURI">
+                     <xs:annotation>
+                        <xs:documentation>Dieses Feld enthält einen URI-Verweis auf das zugrundeliegende Bewertungsschema (Grading Scheme). XBildung stellt in der Codeliste Bewertungsschema (Seite ) eine Reihe von schemaURIs zur Verfügung.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="beschreibung" minOccurs="0" type="xbd:String.Localized">
+                     <xs:annotation>
+                        <xs:documentation>Dieses Feld dient der textuellen Beschreibung des zugrundeliegenden Bewertungsschemas und sollte insbesondere dann genutzt werden, wenn das Bewertungsschema nicht durch eine URI hinterlegt werden kann.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="weitereInformationen"
+                              minOccurs="0"
+                              maxOccurs="unbounded"
+                              type="xs:anyURI">
+                     <xs:annotation>
+                        <xs:documentation>Hier sollen Links zu Webseiten angegeben werden, die das Bewertungsschema genauer beschreiben.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="besteBewertung" minOccurs="0" type="xs:string">
+                     <xs:annotation>
+                        <xs:documentation>Hier wird angegeben, welche Bewertung (Note, Punktzahl, ...) in diesem Bewertungsschema (Grading Scheme) die theoretisch bestmögliche Bewertung ist.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="bestandenAbBewertung" minOccurs="0" type="xs:string">
+                     <xs:annotation>
+                        <xs:documentation>Hier wird angegeben, ab welcher Bewertung (Note, Punktzahl, ...) in diesem Bewertungsschema (Grading Scheme) eine Leistung als bestanden gilt.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="schlechtesteBewertung" minOccurs="0" type="xs:string">
+                     <xs:annotation>
+                        <xs:documentation>Hier wird angegeben, welche Bewertung (Note, Punktzahl, ...) in diesem Bewertungsschema (Grading Scheme) die theoretisch schlechteste Bewertung ist.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="bewertungsschemaPunkte" minOccurs="0" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld enthält Angaben zum Schema, nach dem Punkte vergegeben werden oder wurden.</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+               <xs:sequence>
+                  <xs:element name="schemaURI" minOccurs="0" type="xs:anyURI">
+                     <xs:annotation>
+                        <xs:documentation>Dieses Feld enthält einen URI-Verweis auf das zugrundeliegende Bewertungsschema (Grading Scheme). XBildung stellt in der Codeliste Bewertungsschema (Seite ) eine Reihe von schemaURIs zur Verfügung.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="beschreibung" minOccurs="0" type="xbd:String.Localized">
+                     <xs:annotation>
+                        <xs:documentation>Dieses Feld dient der textuellen Beschreibung des zugrundeliegenden Bewertungsschemas und sollte insbesondere dann genutzt werden, wenn das Bewertungsschema nicht durch eine URI hinterlegt werden kann.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="weitereInformationen"
+                              minOccurs="0"
+                              maxOccurs="unbounded"
+                              type="xs:anyURI">
+                     <xs:annotation>
+                        <xs:documentation>Hier sollen Links zu Webseiten angegeben werden, die das Bewertungsschema genauer beschreiben.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="besteBewertung" minOccurs="0" type="xs:string">
+                     <xs:annotation>
+                        <xs:documentation>Hier wird angegeben, welche Bewertung (Note, Punktzahl, ...) in diesem Bewertungsschema (Grading Scheme) die theoretisch bestmögliche Bewertung ist.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="bestandenAbBewertung" minOccurs="0" type="xs:string">
+                     <xs:annotation>
+                        <xs:documentation>Hier wird angegeben, ab welcher Bewertung (Note, Punktzahl, ...) in diesem Bewertungsschema (Grading Scheme) eine Leistung als bestanden gilt.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="schlechtesteBewertung" minOccurs="0" type="xs:string">
+                     <xs:annotation>
+                        <xs:documentation>Hier wird angegeben, welche Bewertung (Note, Punktzahl, ...) in diesem Bewertungsschema (Grading Scheme) die theoretisch schlechteste Bewertung ist.</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="beschreibung"
+                     minOccurs="0"
+                     type="xbd:String.Localized"
+                     form="qualified">
+            <xs:annotation>
+               <xs:documentation>Dieses Feld soll genutzt werden, um unstrukturierte Informationen über die Note zu übermitteln.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="Code.AmtlicherGemeindeschluessel">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Gemeinden, dargestellt durch den Amtlichen Gemeindeschlüssel (AGS) des Statistischen Bundesamtes</nameLang>
+               <nameKurz>AGS</nameKurz>
+               <nameTechnisch>AGS</nameTechnisch>
+               <kennung>urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:ags</kennung>
+               <beschreibung>Diese Codeliste stellt alle Gemeinden Deutschlands durch den Amtlichen Gemeindeschlüssel (AGS) dar, wie im Gemeindeverzeichnis des Statistischen Bundesamtes enthalten. Darüber hinaus enthält die Codeliste für die Stadtstaaten Hamburg, Bremen und Berlin Einträge für Stadt-/Ortsteile bzw. Stadtbezirke. Diese Einträge sind mit einem entsprechenden Hinweis versehen. Link zur Webseite: https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:ags Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "SCHLUESSEL". Beispiele: (Element : Code) Flensburg, Stadt : 01001000 Kiel, Landeshauptstadt : 01002000 Lübeck, Hansestadt : 01003000</beschreibung>
+               <herausgebernameLang>Statistisches Bundesamt, Wiesbaden</herausgebernameLang>
+               <herausgebernameKurz>Destatis</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:ags"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.ArtDerBemerkung">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Art der Bemerkung</nameLang>
+               <nameKurz>Art der Bemerkung</nameKurz>
+               <nameTechnisch>ArtDerBemerkung-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:xbildung:codeliste:artderbemerkung</kennung>
+               <beschreibung>Die Liste "Art der Bemerkung" bildet häufige Bemerkungen ab, damit sie trotz ihres unstrukturierten Charakters besser strukturiert erfasst werden können. Link zur Website: https://www.xrepository.de/details/urn:xbildung-de:xbildung:codeliste:artderbemerkung</beschreibung>
+               <herausgebernameLang>XBildung</herausgebernameLang>
+               <herausgebernameKurz>XBildung.de</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:xbildung:codeliste:artderbemerkung"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.ArtDerPruefung">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Art der Prüfung</nameLang>
+               <nameKurz>Art der Prüfung</nameKurz>
+               <nameTechnisch>ArtderPruefung-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:xbildung:codeliste:artderpruefung</kennung>
+               <beschreibung>Diese Codeliste enthält mögliche Ausprägungen der Art einer Prüfung. Link zur Website: https://www.xrepository.de/details/urn:xbildung-de:xbildung:codeliste:artderpruefung</beschreibung>
+               <herausgebernameLang>XBildung</herausgebernameLang>
+               <herausgebernameKurz>XBildung.de</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:xbildung:codeliste:artderpruefung"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.ArtDerSchule">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Art der Schule</nameLang>
+               <nameKurz>Art der Schule</nameKurz>
+               <nameTechnisch>ArtDerSchule-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:kmk:codeliste:artderschule</kennung>
+               <beschreibung>Die Codeliste basiert auf dem Kerndatensatz (KDS) der Länder für schulstatistische Individualdaten in der Version 4.0. https://www.xrepository.de/details/urn:xbildung-de:kmk:codeliste:artderschule</beschreibung>
+               <herausgebernameLang>Kultusministerkonferenz</herausgebernameLang>
+               <herausgebernameKurz>KMK</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:kmk:codeliste:artderschule"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.ArtDerTraegerschaft">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Art der Trägerschaft</nameLang>
+               <nameKurz>Art der Trägerschaft</nameKurz>
+               <nameTechnisch>ArtderTraegerschaft-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:xbildung:codeliste:artdertraegerschaft</kennung>
+               <beschreibung>Diese Codeliste enthält mögliche Ausprägungen der Art einer Trägerschaft einer Bildungseinrichtung. Link zur Website: https://www.xrepository.de/details/urn:xbildung-de:xbildung:codeliste:artdertraegerschaft</beschreibung>
+               <herausgebernameLang>XBildung</herausgebernameLang>
+               <herausgebernameKurz>XBildung.de</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:xbildung:codeliste:artdertraegerschaft"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.ArtDesSchulabschlusses">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Art des Schulabschlusses</nameLang>
+               <nameKurz>Art des Schulabschlusses</nameKurz>
+               <nameTechnisch>ArtDesSchulabschlusses-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:destatis:codeliste:artdesschulabschlusses</kennung>
+               <beschreibung>Diese Liste beinhaltet die Arten der Bildungsabschlüsse aus dem Schulwesen in Deutschland. Link zur Website: https://www.xrepository.de/details/urn:xbildung-de:destatis:codeliste:artdesschulabschlusses</beschreibung>
+               <herausgebernameLang>Statistisches Bundesamt, Wiesbaden</herausgebernameLang>
+               <herausgebernameKurz>DESTATIS</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:destatis:codeliste:artdesschulabschlusses"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Bewertungsschema">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Bewertungsschema</nameLang>
+               <nameKurz>Bewertungsschema</nameKurz>
+               <nameTechnisch>Bewertungsschema-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:xbildung:codeliste:bewertungsschema</kennung>
+               <beschreibung>Codeliste für die bekannten und im XBildungs-Kontext verwendeten Bewertungsschemata. Link zur Website: https://www.xrepository.de/details/urn:xbildung-de:xbildung:codeliste:bewertungsschema</beschreibung>
+               <herausgebernameLang>XBildung</herausgebernameLang>
+               <herausgebernameKurz>XBildung.de</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:xbildung:codeliste:bewertungsschema"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Bezirk">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Bezirke bzw. Regierungsbezirke der deutschen Bundesländer nach dem Gemeindeverzeichnis des Statistischen Bundesamtes</nameLang>
+               <nameKurz>Bezirk</nameKurz>
+               <nameTechnisch>Bezirk</nameTechnisch>
+               <kennung>urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:bezirk</kennung>
+               <beschreibung>Die Bundesrepublik Deutschland ist ein Zusammenschluss von Bundesländern. Die meisten Bundesländer umfassen mehrere Kreise und Bezirke bzw. Regierungsbezirke. Diese Codeliste stellt alle Bezirke nach dem Gemeindeverzeichnis des Statistischen Bundesamtes dar. Dieser Code ist auch Bestandteil des Amtlichen Gemeindeschlüssels (AGS). Link zur Webseite: https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:bezirk Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "SCHLUESSEL". Beispiele: (Element : Code) Bezirk Hamburg-Mitte : 021 Statistische Region Hannover : 032 Mittelfranken : 095</beschreibung>
+               <herausgebernameLang>Statistisches Bundesamt, Wiesbaden</herausgebernameLang>
+               <herausgebernameKurz>Destatis</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:bezirk"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Bundesland">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Die deutschen Bundesländer nach dem Gemeindeverzeichnis des Statistischen Bundesamtes</nameLang>
+               <nameKurz>Bundesland</nameKurz>
+               <nameTechnisch>Bundesland</nameTechnisch>
+               <kennung>urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:bundesland</kennung>
+               <beschreibung>Die Bundesrepublik Deutschland ist ein Zusammenschluss von Bundesländern. Die meisten Bundesländer umfassen mehrere Kreise und Bezirke. Diese Codeliste stellt die deutschen Bundesländer nach dem Gemeindeverzeichnis des Statistischen Bundesamtes dar. Dieser Code ist auch Bestandteil des Amtlichen Gemeindeschlüssels (AGS). Link zur Webseite: https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:bundesland Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "SCHLUESSEL". Beispiele: (Element : Code) Schleswig-Holstein : 01 Hamburg : 02 Niedersachsen : 03</beschreibung>
+               <herausgebernameLang>Statistisches Bundesamt, Wiesbaden</herausgebernameLang>
+               <herausgebernameKurz>Destatis</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:bundesland"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.CEFR">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Common European Framework Reference of Languages</nameLang>
+               <nameKurz>CEFR / GER</nameKurz>
+               <nameTechnisch>CEFR-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:coe-int:codeliste:languagereference</kennung>
+               <beschreibung>Das Common European Framework Reference of Languages (CEFR), das auch Gemeinsamer europäischer Referenzrahmen für Sprachen (GER) genannt wird, wurde vom Europarat erstellt. Offizielle weitere Informationen können hier abgerufen werden: https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions XBildung verwendet die Codeliste, die vom EU Publication Office technisch zur Verfügung gestellt wird. Link zur Webseite: https://op.europa.eu/de/web​/eu-vocabularies​/dataset/-/​resource?uri=​http://publications.europa.eu/​resource/dataset/​foreign-language-skill Code: Der zu verwendende Schlüssel ist die URI des gewünschten Eintrags, der über den Button "Browse content" gefunden werden kann. Beispiele: (Element : Code) A1 Elementare Sprachverwendung : http://data.europa.eu/snb/cefr/c_1e3dc79a A2 Elementare Sprachverwendung : http://data.europa.eu/snb/cefr/c_3458f114 B1 Selbstständige Sprachverwendung : http://data.europa.eu/snb/cefr/c_0427b00c B2 Selbstständige Sprachverwendung : http://data.europa.eu/snb/cefr/c_097c5ed1 C1 Kompetente Sprachverwendung : http://data.europa.eu/snb/cefr/c_2f49f1ce C2 Kompetente Sprachverwendung : http://data.europa.eu/snb/cefr/c_c24a21da</beschreibung>
+               <herausgebernameLang>Technisch: Publications Office of the European Union; Inhaltlich: Council of Europe</herausgebernameLang>
+               <herausgebernameKurz>PO.EU for CoE</herausgebernameKurz>
+            </codeliste>
+            <versionCodeliste>
+               <version>20230628-0</version>
+               <bezugsort>https://op.europa.eu/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/foreign-language-skill</bezugsort>
+               <datumGueltigkeitAb>2023-06-28</datumGueltigkeitAb>
+               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
+            </versionCodeliste>
+            <codelistenspalten/>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" form="unqualified" type="xs:token"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:coe-int:codeliste:languagereference"/>
+            <xs:attribute name="listVersionID"
+                          type="xs:normalizedString"
+                          use="optional"
+                          fixed="20230628-0"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.EQF">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>European Qualifications Framework</nameLang>
+               <nameKurz>EQF</nameKurz>
+               <nameTechnisch>EuropeanQualificationsFramework-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:publicationsoffice-eu:codeliste:eqf</kennung>
+               <beschreibung>Folgende Beschreibung wurde vom Publications Office der EU übernommen: The European Qualifications Framework (EQF) is an 8-level, learning outcomes-based framework for all types of qualifications that serves as a translation tool between different national qualifications frameworks. This framework helps improve transparency, comparability and portability of people's qualifications and makes it possible to compare qualifications from different countries and institutions. The European Qualifications Framework is maintained by DG EMPL and published by the Publications Office of the European Union on the EU Vocabularies website. Link zur Webseite: https://op.europa.eu/​de/web/eu-vocabularies/​dataset/-/resource?uri=​http://publications.europa.eu/​resource/​dataset/​european-qualification-framework Code: Der zu verwendende Schlüssel ist die URI des gewünschten Eintrags, der über den Button "Browse content" gefunden werden kann. Beispiele: (Element : Code) Niveau 2 : http://data.europa.eu/snb/eqf/2 Niveau 3 : http://data.europa.eu/snb/eqf/3 Niveau 4 : http://data.europa.eu/snb/eqf/4 Niveau 5 : http://data.europa.eu/snb/eqf/5</beschreibung>
+               <herausgebernameLang>Publications Office of the European Union</herausgebernameLang>
+               <herausgebernameKurz>PO.EU</herausgebernameKurz>
+            </codeliste>
+            <versionCodeliste>
+               <version>20230118-0</version>
+               <bezugsort>https://op.europa.eu/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/european-qualification-framework</bezugsort>
+               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
+            </versionCodeliste>
+            <codelistenspalten/>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" form="unqualified" type="xs:token"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:publicationsoffice-eu:codeliste:eqf"/>
+            <xs:attribute name="listVersionID"
+                          type="xs:normalizedString"
+                          use="optional"
+                          fixed="20230118-0"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Erreichbarkeit">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Kommunikationskanal / Erreichbarkeit</nameLang>
+               <nameKurz>Erreichbarkeit</nameKurz>
+               <nameTechnisch>erreichbarkeit</nameTechnisch>
+               <kennung>urn:de:xoev:codeliste:erreichbarkeit</kennung>
+               <beschreibung>Eine Liste der Kommunikationsmedien und -kanäle, über die man eine Person oder Institution erreichen kann. Link zur Webseite: https://www.xrepository.de/details/urn:de:xoev:codeliste:erreichbarkeit Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "code". Beispiele: (Element : Code) E-Mail : 01 Telefon Festnetz : 02 Telefon mobil : 03</beschreibung>
+               <herausgebernameLang>Koordinierungsstelle für IT-Standards</herausgebernameLang>
+               <herausgebernameKurz>KoSIT</herausgebernameKurz>
+            </codeliste>
+            <versionCodeliste>
+               <version>4.1</version>
+               <bezugsort>https://www.xrepository.de/details/urn:de:xoev:codeliste:erreichbarkeit_4.1#version</bezugsort>
+               <datumGueltigkeitAb>2025-02-03</datumGueltigkeitAb>
+               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
+            </versionCodeliste>
+            <codelistenspalten/>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" form="unqualified" type="xs:token"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:de:xoev:codeliste:erreichbarkeit"/>
+            <xs:attribute name="listVersionID"
+                          type="xs:normalizedString"
+                          use="optional"
+                          fixed="4.1"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Geschlecht">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Geschlechtsangaben in XInneres</nameLang>
+               <nameKurz>XInneres Geschlecht</nameKurz>
+               <nameTechnisch>geschlecht</nameTechnisch>
+               <kennung>urn:xoev-de:xinneres:codeliste:geschlecht</kennung>
+               <beschreibung>Mit dieser Schlüsseltabelle wird das Geschlecht einer Person abgebildet. Verwendet werden die Codes für Geschlechtsangaben gemäß §§ 22 und 45 b PStG. Link zur Webseite: https://www.xrepository.de/details/urn:xoev-de:xinneres:codeliste:geschlecht Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "code". Beispiele: (Element : Code) männlich : m weiblich : w keine Angabe : x divers : d</beschreibung>
+               <herausgebernameLang>Koordinierungsstelle für IT-Standards</herausgebernameLang>
+               <herausgebernameKurz>KoSIT</herausgebernameKurz>
+            </codeliste>
+            <versionCodeliste>
+               <version>1</version>
+               <bezugsort>https://www.xrepository.de/details/urn:xoev-de:xinneres:codeliste:geschlecht</bezugsort>
+               <datumGueltigkeitAb>2022-11-01</datumGueltigkeitAb>
+               <versionXOEVHandbuch>2.1</versionXOEVHandbuch>
+               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
+            </versionCodeliste>
+            <codelistenspalten/>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" form="unqualified" type="xs:token"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xoev-de:xinneres:codeliste:geschlecht"/>
+            <xs:attribute name="listVersionID"
+                          type="xs:normalizedString"
+                          use="optional"
+                          fixed="1"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.GesetzlicherVertreter">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>DSMeld Gesetzlicher Vertreter (DSMeld-Blatt 0001)</nameLang>
+               <nameKurz>DSMeld Gesetzlicher Vertreter (DSMeld-Blatt 0001)</nameKurz>
+               <nameTechnisch>gesetzlicher.vertreter</nameTechnisch>
+               <kennung>urn:de:dsmeld:schluesseltabelle:gesetzlicher.vertreter</kennung>
+               <beschreibung>Mit dieser Schlüsseltabelle wird die Art der gesetzlichen Vertretung abgebildet. Siehe Blatt 0001 des DSMeld. Codeliste DSMeld Gesetzlicher Vertreter im XRepository: https://www.xrepository.de/details/​urn​:de​:dsmeld​:schluesseltabelle​:gesetzlicher​.vertreter Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "key". Beispiele: (Element : Code) Vater, Elternteil : 1 Mutter, Elternteil : 2 anderer gesetzlicher Vertreter (natürliche Person) : 3 anderer gesetzlicher Vertreter (juristische Person) : 4</beschreibung>
+               <herausgebernameLang>Koordinierungsstelle für IT-Standards</herausgebernameLang>
+               <herausgebernameKurz>KoSIT</herausgebernameKurz>
+            </codeliste>
+            <versionCodeliste>
+               <version>3</version>
+               <bezugsort>https://www.xrepository.de/details/urn:de:dsmeld:schluesseltabelle:gesetzlicher.vertreter</bezugsort>
+               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
+            </versionCodeliste>
+            <codelistenspalten/>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" form="unqualified" type="xs:token"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:de:dsmeld:schluesseltabelle:gesetzlicher.vertreter"/>
+            <xs:attribute name="listVersionID"
+                          type="xs:normalizedString"
+                          use="optional"
+                          fixed="3"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.ISCED2011">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>ISCED 2011 Level</nameLang>
+               <nameKurz>ISCED Level</nameKurz>
+               <nameTechnisch>ISCEDlevel-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:unesco:codeliste:isced2011</kennung>
+               <beschreibung>Die International Standard Classification of Education (ISCED) der UNESCO klassifiziert Elemente des Bildungswesens, wodurch internationale Vergleiche möglich werden. Offizielle Dokumente können hier abgerufen werden: https://uis.unesco.org/en/isced-mappings ISCED 2011 definiert neun Ebenen (Level 0 bis 8) für die Angabe des Bildungsniveaus. Link zur Webseite: https://www.datenportal.bmbf.de/​portal/de/G293.html Code: Der zu verwendende Schlüssel ist die einstellige Ziffer des Levels. Beispiele: (Element : Code) Gymnasium : 3 Bachelor : 6 Master : 7</beschreibung>
+               <herausgebernameLang>United Nations Educational, Scientific and Cultural Organization</herausgebernameLang>
+               <herausgebernameKurz>UNESCO</herausgebernameKurz>
+            </codeliste>
+            <versionCodeliste>
+               <version>ISCED-2011</version>
+            </versionCodeliste>
+            <codelistenspalten/>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" form="unqualified" type="xs:token"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:unesco:codeliste:isced2011"/>
+            <xs:attribute name="listVersionID"
+                          type="xs:normalizedString"
+                          use="optional"
+                          fixed="ISCED-2011"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.ISCEDF2013">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>International Standard Classification of Education: Fields of Education and Training 2013</nameLang>
+               <nameKurz>ISCED-F 2013</nameKurz>
+               <nameTechnisch>ISCED-F-2013-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:publicationsoffice-eu:taxonomie:isced-f-2013</kennung>
+               <beschreibung>Die International Standard Classification of Education (ISCED) der UNESCO klassifiziert Elemente des Bildungswesens, wodurch internationale Vergleiche möglich werden. Offizielle Dokumente können hier abgerufen werden: https://uis.unesco.org/en/isced-mappings International Standard Classification of Education 2013 Field of Studies (ISCED-F 2013) ist eine Taxonomie von Bildungsbereichen. Sie wurde von der UNESCO erstellt. Von XBildung wird jedoch die Version verwendet, die vom EU Publication Office technisch zur Verfügung gestellt wird. Link zur Webseite: https://op.europa.eu/de/​web/eu-vocabularies/dataset/​-/resource?uri=​http://publications.europa.eu/​resource/dataset/​international-education-classification Code: Der zu verwendende Schlüssel ist die URI des gewünschten Eintrags, der über den Button "Browse content" gefunden werden kann. Beispiele: (Element : Code) Mathematik : http://data.europa.eu/snb/isced-f/0541 Fremdsprachenerwerb : http://data.europa.eu/snb/isced-f/0231 Sport : http://data.europa.eu/snb/isced-f/1014</beschreibung>
+               <herausgebernameLang>Technisch: Publications Office of the European Union; Inhaltlich: United Nations Educational, Scientific and Cultural Organization</herausgebernameLang>
+               <herausgebernameKurz>PO.EU for UNESCO</herausgebernameKurz>
+            </codeliste>
+            <versionCodeliste>
+               <version>20240110-0</version>
+               <bezugsort>https://op.europa.eu/de/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/international-education-classification&amp;version=20240110-0</bezugsort>
+               <datumGueltigkeitAb>2024-01-10</datumGueltigkeitAb>
+               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
+            </versionCodeliste>
+            <codelistenspalten/>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" form="unqualified" type="xs:token"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:publicationsoffice-eu:taxonomie:isced-f-2013"/>
+            <xs:attribute name="listVersionID"
+                          type="xs:normalizedString"
+                          use="optional"
+                          fixed="20240110-0"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Kreis">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Die Kreise der deutschen Bundesländer nach dem Gemeindeverzeichnis des Statistischen Bundesamtes</nameLang>
+               <nameKurz>Kreis</nameKurz>
+               <nameTechnisch>Kreis</nameTechnisch>
+               <kennung>urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:kreis</kennung>
+               <beschreibung>Die Bundesrepublik Deutschland ist ein Zusammenschluss von Bundesländern. Die meisten Bundesländer umfassen mehrere Kreise und Bezirke. Diese Codeliste stellt die Kreise der deutschen Bundesländer nach dem Gemeindeverzeichnis des Statistischen Bundesamtes dar. Dieser Code ist auch Bestandteil des Amtlichen Gemeindeschlüssels (AGS). Link zur Webseite: https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:kreis Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "SCHLUESSEL". Beispiele: (Element : Code) Flensburg, Stadt : 01001 Kiel, Landeshauptstadt : 01002 Lübeck, Hansestadt : 01003</beschreibung>
+               <herausgebernameLang>Statistisches Bundesamt, Wiesbaden</herausgebernameLang>
+               <herausgebernameKurz>Destatis</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:kreis"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Language">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Language</nameLang>
+               <nameKurz>Language</nameKurz>
+               <nameTechnisch>Language-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:publicationsoffice-eu:codeliste:language</kennung>
+               <beschreibung>Folgende Beschreibung wurde vom Publications Office der EU übernommen: Language is a controlled vocabulary that lists world languages and language varieties, including sign languages. Its main purpose is to support activities associated with the publication process. The full set of languages contains more than 8000 language varieties, each identified by a code equivalent to the ISO 639-3 code. Concepts are aligned with the ISO 639 international standard, which is issued in several parts: ISO 639-1 contains strictly two alphabetic letters (alpha-2), ISO 639-2/B (B = bibliographic) is used for bibliographic purpose (alpha-3), ISO 639-2/T (T = terminology) is used for technical purpose (alpha-3), ISO 639-3 covers all the languages and macro-languages of the world (alpha-3); the values are compliant with ISO 639-2/T. If an authority code is needed for a language without assigned ISO code, an alphanumeric code is created in order to not confuse with ISO codes that are strictly alphabetic. Link zur Webseite: https://op.europa.eu/​de/web/eu-vocabularies/​dataset/-/resource?uri​=http://publications.europa.eu/​resource/​dataset/language Code: Der zu verwendende Schlüssel ist die URI des gewünschten Eintrags, der über den Button "Browse content" gefunden werden kann. Beispiele: (Element : Code) Deutsch : http://publications.europa.eu/resource/authority/language/DEU Englisch : http://publications.europa.eu/resource/authority/language/ENG Französisch : http://publications.europa.eu/resource/authority/language/FRA Latein : http://publications.europa.eu/resource/authority/language/LAT</beschreibung>
+               <herausgebernameLang>Publications Office of the European Union</herausgebernameLang>
+               <herausgebernameKurz>PO.EU</herausgebernameKurz>
+            </codeliste>
+            <versionCodeliste>
+               <version>20240925-0</version>
+               <bezugsort>https://op.europa.eu/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/language</bezugsort>
+               <datumGueltigkeitAb>2024-09-25</datumGueltigkeitAb>
+               <versionCodelistenHandbuch>1.2</versionCodelistenHandbuch>
+            </versionCodeliste>
+            <codelistenspalten/>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" form="unqualified" type="xs:token"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:publicationsoffice-eu:codeliste:language"/>
+            <xs:attribute name="listVersionID"
+                          type="xs:normalizedString"
+                          use="optional"
+                          fixed="20240925-0"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Lernzeitmodell">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Lernzeitmodell</nameLang>
+               <nameKurz>Lernzeitmodell</nameKurz>
+               <nameTechnisch>Lernzeitmodell-Codes</nameTechnisch>
+               <kennung>urn:xbildung-de:xbildung:codeliste:lernzeitmodell</kennung>
+               <beschreibung>Diese Codeliste enthält mögliche Ausprägungen von Lernzeitmodellen. Link zur Website: https://www.xrepository.de/details/urn:xbildung-de:xbildung:codeliste:lernzeitmodell</beschreibung>
+               <herausgebernameLang>XBildung</herausgebernameLang>
+               <herausgebernameKurz>XBildung.de</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:xbildung-de:xbildung:codeliste:lernzeitmodell"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Regionalschluessel">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Gemeinden, dargestellt durch den Amtlichen Regionalschlüssel (ARS) des Statistischen Bundesamtes</nameLang>
+               <nameKurz>Regionalschlüssel</nameKurz>
+               <nameTechnisch>Regionalschlüssel</nameTechnisch>
+               <kennung>urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:rs</kennung>
+               <beschreibung>Diese Codeliste stellt alle Gemeinden Deutschlands durch den Amtlichen Regionalschlüssel (ARS) dar, wie im Gemeindeverzeichnis des Statistischen Bundesamtes enthalten. Darüber hinaus enthält die Codeliste für die Stadtstaaten Hamburg, Bremen und Berlin Einträge für Stadt-/Ortsteile bzw. Stadtbezirke. Diese Einträge sind mit einem entsprechenden Hinweis versehen. Link zur Webseite: https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:rs Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "SCHLUESSEL". Beispiele: (Element : Code) Flensburg, Stadt : 010010000000 Kiel, Landeshauptstadt : 010020000000 Lübeck, Hansestadt : 010030000000</beschreibung>
+               <herausgebernameLang>Statistisches Bundesamt, Wiesbaden</herausgebernameLang>
+               <herausgebernameKurz>Destatis</herausgebernameKurz>
+            </codeliste>
+         </xs:appinfo>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:rs"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Staat">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Codeliste Staatsangehörigkeit aus der Staats- und Gebietssystematik des Statistischen Bundesamtes</nameLang>
+               <nameKurz>DESTATIS Staatsangehörigkeit</nameKurz>
+               <nameTechnisch>Staatsangehoerigkeit</nameTechnisch>
+               <kennung>urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit</kennung>
+               <beschreibung>Tabelle von Staaten und Staatsangehörigkeiten. Enthält alle Einträge der Codeliste Staat (eigenständige, von Deutschland diplomatisch anerkannte derzeitige Staaten) und zusätzlich Einträge für ehemalige Staaten sowie Ersatzwerte. Link zur Webseite: https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit</beschreibung>
+               <herausgebernameLang>Statistisches Bundesamt, Wiesbaden</herausgebernameLang>
+               <herausgebernameKurz>DESTATIS</herausgebernameKurz>
+            </codeliste>
+            <genutzteCodeSpalte>DESTATIS-Schluessel-Staatsangehoerigkeit</genutzteCodeSpalte>
+         </xs:appinfo>
+         <xs:documentation>Verwendet die Codeliste Staatsangehörigkeit aus der Staats- und Gebietssystematik des Statistischen Bundesamtes zur Angabe von Staaten zur Angabe des Staats. Es muss sowohl der Codewert als auch der Name übermittelt werden. Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "DESTATIS-Schluessel-Staatsangehoerigkeit". Name: Die zu verwendende Beschreibungsspalte ist "Staatsname-kurz". Beispiele: (Code : Name) 000 : Deutschland 120 : Jugoslawien 121 : Albanien</xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+               <xs:element name="name" type="xs:normalizedString" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Code.Staatsangehoerigkeit">
+      <xs:annotation>
+         <xs:appinfo>
+            <codeliste>
+               <nameLang>Codeliste Staatsangehörigkeit aus der Staats- und Gebietssystematik des Statistischen Bundesamtes</nameLang>
+               <nameKurz>DESTATIS Staatsangehörigkeit</nameKurz>
+               <nameTechnisch>Staatsangehoerigkeit</nameTechnisch>
+               <kennung>urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit</kennung>
+               <beschreibung>Tabelle von Staaten und Staatsangehörigkeiten. Enthält alle Einträge der Codeliste Staat (eigenständige, von Deutschland diplomatisch anerkannte derzeitige Staaten) und zusätzlich Einträge für ehemalige Staaten sowie Ersatzwerte. Link zur Webseite: https://www.xrepository.de/details/urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit</beschreibung>
+               <herausgebernameLang>Statistisches Bundesamt, Wiesbaden</herausgebernameLang>
+               <herausgebernameKurz>DESTATIS</herausgebernameKurz>
+            </codeliste>
+            <genutzteCodeSpalte>DESTATIS-Schluessel-Staatsangehoerigkeit</genutzteCodeSpalte>
+         </xs:appinfo>
+         <xs:documentation>Verwendet die Codeliste Staatsangehörigkeit aus der Staats- und Gebietssystematik des Statistischen Bundesamtes zur Angabe von Staaten zur Angabe der Staatsangehörigkeit. Es muss sowohl der Codewert als auch der Name übermittelt werden. Code: Der zu verwendende Schlüssel ist der Eintrag in der empfohlenen Codespalte "DESTATIS-Schluessel-Staatsangehoerigkeit". Name: Die zu verwendende Beschreibungsspalte ist "Staatsangehoerigkeit". Beispiele: (Code : Staatsangehoerigkeit) 000 : deutsch 120 : jugoslawisch 121 : albanisch</xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+         <xs:restriction base="xoev-code:Code">
+            <xs:sequence>
+               <xs:element name="code" type="xs:token" form="unqualified"/>
+               <xs:element name="name" type="xs:normalizedString" form="unqualified"/>
+            </xs:sequence>
+            <xs:attribute name="listURI"
+                          type="xs:anyURI"
+                          use="optional"
+                          fixed="urn:de:bund:destatis:bevoelkerungsstatistik:schluessel:staatsangehoerigkeit"/>
+            <xs:attribute name="listVersionID" type="xs:normalizedString" use="required"/>
+         </xs:restriction>
+      </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name="Dokument">
+      <xs:annotation>
+         <xs:documentation>Allgemeine Eigenschaften von Dokumenten, die zum Zwecke generischerer Verarbeitung übergreifend modelliert wurden. Die Klasse Dokument bildet damit die Grundlage für z.B. Bildungsnachweise oder Bescheinigungen die in den Teilmodulen als XML-Dateien für den Datenaustausch erstellt werden.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="titel"
+                     minOccurs="0"
+                     type="xbd:String.Localized"
+                     form="qualified">
+            <xs:annotation>
+               <xs:documentation>Vollständiger Titel des Dokuments.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="ausstellung"
+                     minOccurs="0"
+                     maxOccurs="unbounded"
+                     form="qualified">
+            <xs:annotation>
+               <xs:documentation>Angaben zur Ausstellung des Dokuments. In manchen Dokumenten gibt es parallel zum Datum der Ausstellung auch ein Datum des Erwerbs.</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+               <xs:sequence>
+                  <xs:element name="datum" minOccurs="0" type="xs:date">
+                     <xs:annotation>
+                        <xs:documentation>Datum der Ausstellung des Dokuments</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+                  <xs:element name="ortsangabe" minOccurs="0" type="xbd:Ortsangabe">
+                     <xs:annotation>
+                        <xs:documentation>Angaben zum Ort der Ausstellung des Dokuments</xs:documentation>
+                     </xs:annotation>
+                  </xs:element>
+               </xs:sequence>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="gueltigkeit"
+                     minOccurs="0"
+                     type="xbd:Zeitraum"
+                     form="qualified">
+            <xs:annotation>
+               <xs:documentation>Angaben zur Gültigkeit des Dokuments. Dabei kann es sich um einen begrenzten Zeitraum (Beginn und Ende angegeben) oder ein offenes Intervall (nur Beginn oder Ende angegeben) handeln.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="sprache" type="xbd:Code.Language" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Sprachkennzeichnung des Dokuments. Die Sprache eines Elements vom Typ xbd:String.Localized muss nur angegeben werden, wenn sie von der hier gewählten Sprache des Dokuments abweicht.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="nonce" minOccurs="0" type="xs:string" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Erlaubt die Angabe einer Nonce, die in einer technischen Implementierung aus verschiedenen Gründen relevant sein kann. Zum Beispiel, um die Entropie der Daten zu erhöhen.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="Identifikation">
+      <xs:annotation>
+         <xs:documentation>Die Klasse enthält Informationen, die die eindeutige Identifikation von Objekten, Personen oder Organisationen in einem fachlichen Kontext erlauben.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="id" type="xs:string">
+            <xs:annotation>
+               <xs:documentation>Die ID sichert die eindeutige Identifikation von Objekten, Dokumenten, Personen oder Organisationen in einem fachlichen Kontext. Dieses Feld beinhaltet die tatsächliche Angabe, die die fachliche Identifikationen ermöglicht. Es beinhaltet also zum Beispiel die Steuernummer, Krankenversicherungsnummer, Personalausweisnummer, etc.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="beschreibung" type="din91379:datatypeC">
+            <xs:annotation>
+               <xs:documentation>Die "beschreibung" muss verwendet werden, um anzugeben, um welches Identifikationsmittel es sich bei der "id" handelt. Mögliche Einträge können also zum Beispiel "Steuernummer", "Krankenversicherungsnummer" oder "Personalausweis" sein. Es wird angestrebt, eine Liste von erwarteten Werten anzugeben, damit die Identifikationsmittel einheitlich beschrieben werden.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="gueltigkeit" minOccurs="0" type="xbd:Zeitraum">
+            <xs:annotation>
+               <xs:documentation>Angaben zum Gültigkeitszeitraum der ID. Zum Beispiel die Gültigkeit eines Personalausweises.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="NameOrganisation">
+      <xs:annotation>
+         <xs:documentation>Die Klasse fasst die Angaben zum Namen einer Organisation zusammen.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="name" type="din91379:datatypeE">
+            <xs:annotation>
+               <xs:documentation>Offizieller Name einer Organisation. Entspricht bei registrierten Organisationen dem im Register eingetragenen Namen.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="kurzbezeichnung" minOccurs="0" type="din91379:datatypeE">
+            <xs:annotation>
+               <xs:documentation>Kurzbezeichnung des Namens einer Organisation.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="Ortsangabe">
+      <xs:annotation>
+         <xs:documentation>Hier werden Angaben zum Ort und dem Staat gemacht.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="ort" type="din91379:datatypeC" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Hier werden Angaben zum Ort gemacht.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="staat"
+                     minOccurs="0"
+                     type="xbd:Code.Staat"
+                     form="qualified">
+            <xs:annotation>
+               <xs:documentation>Hier werden Angaben zum Staat gemacht.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="Praktikum">
+      <xs:annotation>
+         <xs:documentation>Diese Klasse dient zur Angabe von Daten zu einem absolvierten Praktikum.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="zeitraum"
+                     minOccurs="0"
+                     type="xbd:Zeitraum"
+                     form="qualified">
+            <xs:annotation>
+               <xs:documentation>Angaben zum Zeitraum eines absolvierten Praktikums.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="ausbildungsbetrieb"
+                     minOccurs="0"
+                     type="xbd:Ausbildungsbetrieb"
+                     form="qualified">
+            <xs:annotation>
+               <xs:documentation>Angaben zum Ausbildungsbetrieb bzw. zur Praktikumsstelle, bei der das Praktikum absolviert wurde.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="beschreibung"
+                     minOccurs="0"
+                     type="xbd:String.Localized"
+                     form="qualified">
+            <xs:annotation>
+               <xs:documentation>Angaben zur näheren Beschreibung des Praktikums.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="TeilbekanntesDatum">
+      <xs:annotation>
+         <xs:documentation>Mit diesem Datentyp kann entweder ein vollständig bekanntes oder ein teilweise bekanntes Datum übermittelt werden. Hinweis: Diese Klasse ist angelehnt an die Umsetzung in XInneres.</xs:documentation>
+      </xs:annotation>
+      <xs:choice>
+         <xs:element name="jahrMonatTag" type="xs:date" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Angabe eines vollständigen Datums. Die Angabe folgt der Schreibweise der ISO-8601 für solche Zeiträume, also "YYYY-MM-DD".</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="jahrMonat" type="xs:gYearMonth" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Angabe eines Datums mit Jahr und Monat. Die Angabe folgt der Schreibweise der ISO-8601 für solche Zeiträume, also "YYYY-MM".</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="jahr" type="xs:gYear" form="qualified">
+            <xs:annotation>
+               <xs:documentation>Angabe eines Datums durch eine Jahresangabe. Die Angabe folgt der Schreibweise der ISO-8601 für solche Zeiträume, also "YYYY".</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:choice>
+   </xs:complexType>
+   <xs:complexType name="Zeitraum">
+      <xs:annotation>
+         <xs:documentation>Der Zeitraum kennzeichnet einen Abschnitt auf einem Zeitstrahl durch Angabe von Beginn und/oder Ende.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="beginn" minOccurs="0" type="xs:date">
+            <xs:annotation>
+               <xs:documentation>Der Beginn eines Zeitraums beschreibt den Zeitpunkt, ab dem ein Sachverhalt eintritt bzw. rechtskräftig wirksam ist. Der Beginn ist immer Teil der Dauer des Zeitraumes.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="ende" minOccurs="0" type="xs:date">
+            <xs:annotation>
+               <xs:documentation>Das Ende eines Zeitraumes beschreibt den Zeitpunkt, ab dem ein Sachverhalt endet bzw. nicht mehr rechtskräftig ist. Das Ende ist Teil der Dauer des Zeitraumes.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+         <xs:element name="zusatz" minOccurs="0" type="din91379:datatypeC">
+            <xs:annotation>
+               <xs:documentation>Der Zusatz enthält weitere textuelle Beschreibungen des festgelegten Zeitraums.</xs:documentation>
+            </xs:annotation>
+         </xs:element>
+      </xs:sequence>
+   </xs:complexType>
+</xs:schema>
