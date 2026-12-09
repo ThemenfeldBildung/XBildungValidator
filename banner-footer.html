@@ -9,8 +9,8 @@
 
 <!-- BANNER -->
 <div>
-<div class="alert alert-warning text-center alert-dismissible" role="alert"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>⚠&nbsp;<b>Validierung per URI</b>: Funktioniert aus Sicherheitsgründen nur für freigegebenen Projekt-Domains. Wenn Ihnen eine Domain fehlt, erstellen Sie bitte ein <a class="alert-link" target="_blank" href="https://github.com/ThemenfeldBildung/XBildungValidator/issues">Ticket</a>.</div>  
-<div class="alert alert-info    text-center alert-dismissible" role="alert"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>🛈&nbsp;<b>Feedback</b> hilft uns sehr weiter. Bitte nutzen Sie dafür <a class="alert-link" target="_blank" href="https://github.com/ThemenfeldBildung/XBildungValidator/issues">GitHub</a>!</div>
+<div class="alert text-center alert-dismissible alert-info"    role="alert"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>🛈&nbsp;<b>Feedback</b> hilft uns sehr weiter. Bitte nutzen Sie dafür <a class="alert-link" target="_blank" href="https://github.com/ThemenfeldBildung/XBildungValidator/issues">GitHub</a>!</div>
+<div class="alert text-center alert-dismissible alert-warning" role="alert"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>⚠&nbsp;<b>Validierung per URI</b>: Aus Sicherheitsgründen musste diese Option deaktiviert werden.</div>  
 
 <div class="row" style="margin-bottom: 20px;">
     <div class="col-xs-12 col-sm-4 col-md-3 text-center"><img style="margin-bottom: 15px; width: 80%;" alt="XBildung Logo" src="https://xbildung.de/web/sites/default/files/XBD_Logo_DE.svg"></div>
@@ -129,15 +129,64 @@
 
 <code>    
 
-$(document).on("click", ".quickset", function (t) {
-  t.preventDefault();
-  const a = $(this).attr("href"),
-        e = $(this).data("type"),
-        i = $(this).data("option");
-  $("#contentType").val("uriType").change();
-  $("#uri").val(a);
-  $("#validationType").val(e).change();
-  $("#validationTypeOption").val(i).change();
+let quicksetRequest;
+
+$(document).on("click", ".quickset", async function (event) {
+  event.preventDefault();
+
+  const url = $(this).attr("href");
+  const type = $(this).data("type");
+  const option = $(this).data("option");
+
+  // Einen vorherigen, noch laufenden Abruf abbrechen.
+  if (quicksetRequest) {
+    quicksetRequest.abort();
+  }
+
+  const request = new AbortController();
+  quicksetRequest = request;
+
+  try {
+    const response = await fetch(url, { signal: request.signal });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const xml = await response.text();
+
+    // Falls zwischenzeitlich ein anderer Link geklickt wurde.
+    if (quicksetRequest !== request) {
+      return;
+    }
+
+    // Auf "Direct input" umstellen.
+    $("#contentType").val("stringType").trigger("change");
+
+    // CodeMirror-Instanz zum ursprünglichen Textfeld ermitteln.
+    const editorElement = $("#text-editor").next(".CodeMirror")[0];
+    const editor = editorElement && editorElement.CodeMirror;
+
+    if (!editor) {
+      throw new Error("Der CodeMirror-Editor wurde nicht gefunden.");
+    }
+
+    editor.setValue(xml);
+
+    $("#validationType").val(type).trigger("change");
+    $("#validationTypeOption").val(option).trigger("change");
+  } catch (error) {
+    if (error.name === "AbortError") {
+      return;
+    }
+
+    console.error("Beispieldatei konnte nicht geladen werden:", error);
+    alert("Die Beispieldatei konnte nicht geladen werden.");
+  } finally {
+    if (quicksetRequest === request) {
+      quicksetRequest = null;
+    }
+  }
 });
 
 </code>
